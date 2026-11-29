@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameGen 遊戲時事日報 — 2026/11/30</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3efe4; --paper2:#fbf8f0; --card:#ffffff; --ink:#16161a; --ink-soft:#46474f; --ink-dim:#8a8a93;
+    --line:#16161a;
+    --blue:#1c64ff; --red:#ff2e3f; --yellow:#ffd21e; --lime:#27c93f; --violet:#7b4bff; --orange:#ff7a18;
+    --blue-s:#e3ecff; --red-s:#ffe5e7; --lime-s:#e2f8e6; --yellow-s:#fff5cc; --violet-s:#eee7ff;
+    --gold:#c89b16;
+    --ai:#1c64ff; --ig:#ff2e3f; --rl:#27c93f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Noto Sans TC","Inter",-apple-system,"PingFang TC",sans-serif;
+    background:var(--paper);color:var(--ink);line-height:1.66;-webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(rgba(0,0,0,.045) 1.1px,transparent 1.1px);background-size:11px 11px}
+  .disp{font-family:"Anton","Noto Sans TC",sans-serif;font-weight:400;letter-spacing:.01em}
+  .cond{font-family:"Oswald","Noto Sans TC",sans-serif}
+  a{color:inherit}
+  nav{position:sticky;top:0;z-index:60;background:var(--paper);border-bottom:3px solid var(--ink)}
+  .nav-in{max-width:1040px;margin:0 auto;padding:11px 26px;display:flex;align-items:center;gap:20px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand .mk{width:26px;height:26px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+    background:linear-gradient(135deg,var(--blue),var(--violet));border:2px solid var(--ink)}
+  .brand .nm{font-family:"Anton",sans-serif;font-size:18px;letter-spacing:.05em;text-transform:uppercase}
+  .brand .nm span{color:var(--red)}
+  .nav-links{display:flex;gap:6px;margin-left:auto}
+  .nav-links a{font-family:"Oswald",sans-serif;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;
+    color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:6px;transition:.12s}
+  .nav-links a:hover{background:var(--yellow);box-shadow:2px 2px 0 var(--ink)}
+  .nav-date{font-family:"Oswald",sans-serif;font-size:13px;letter-spacing:.1em;color:var(--ink-soft);text-transform:uppercase;
+    border-left:2px solid var(--ink);padding-left:18px}
+  @media(max-width:820px){.nav-links{display:none}}
+  .hero{position:relative;overflow:hidden;border-bottom:3px solid var(--ink);
+    background:linear-gradient(135deg,var(--blue) 0%,var(--violet) 60%,var(--red) 120%)}
+  .hero::before{content:"";position:absolute;inset:0;opacity:.5;
+    background-image:radial-gradient(rgba(255,255,255,.35) 1.4px,transparent 1.4px);background-size:13px 13px}
+  .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:280px;height:280px;border-radius:50%;
+    background:var(--yellow);border:4px solid var(--ink);opacity:.9;
+    box-shadow:-140px 240px 0 -40px rgba(255,255,255,.18)}
+  .hero-in{position:relative;max-width:1000px;margin:0 auto;padding:54px 26px 60px;z-index:2;color:#fff}
+  .badge-row{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+  .live{display:inline-flex;align-items:center;gap:8px;font-family:"Oswald",sans-serif;font-size:12px;font-weight:700;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--ink);background:var(--yellow);
+    border:2px solid var(--ink);padding:5px 13px;box-shadow:3px 3px 0 var(--ink)}
+  .live .pulse{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(255,46,63,.6);animation:pulse 1.7s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,46,63,.6)}70%{box-shadow:0 0 0 8px rgba(255,46,63,0)}100%{box-shadow:0 0 0 0 rgba(255,46,63,0)}}
+  .badge-row .dateflag{font-family:"Oswald",sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#fff;opacity:.92}
+  .hero h1{font-family:"Anton",sans-serif;font-size:clamp(46px,9.5vw,98px);line-height:.9;text-transform:uppercase;
+    letter-spacing:.01em;text-shadow:4px 4px 0 var(--ink);margin-bottom:6px}
+  .hero h1 .yl{color:var(--yellow)}
+  .hero .zh-title{font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:clamp(22px,4vw,34px);margin:8px 0 14px;
+    letter-spacing:.06em;text-shadow:2px 2px 0 var(--ink)}
+  .hero .tagline{font-family:"Oswald",sans-serif;font-size:16px;font-weight:600;letter-spacing:.03em;margin-bottom:28px}
+  .hero .tagline b{background:var(--ink);padding:1px 8px}
+  .lead{background:var(--card);border:3px solid var(--ink);border-radius:4px;padding:24px 28px;max-width:760px;color:var(--ink);
+    box-shadow:8px 8px 0 rgba(0,0,0,.85)}
+  .lead .eyebrow{display:inline-block;font-family:"Oswald",sans-serif;font-size:12px;font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;color:#fff;background:var(--red);border:2px solid var(--ink);padding:3px 11px;margin-bottom:15px}
+  .lead p{font-size:15.5px;line-height:1.72;color:var(--ink-soft);margin-bottom:12px}
+  .lead p:last-of-type{margin-bottom:0}
+  .lead b{color:var(--ink);font-weight:900}
+  .lead .hl{background:var(--yellow);padding:1px 4px;font-weight:700;color:var(--ink)}
+  .lead .pull{margin-top:16px;font-size:13.5px;color:var(--ink);font-weight:700;border-top:2px dashed var(--line);padding-top:14px}
+  .ammo{max-width:760px;margin:22px auto 0;display:grid;gap:14px}
+  .ammo-h{font-family:"Anton",sans-serif;font-size:22px;letter-spacing:.02em;color:var(--ink);background:var(--yellow);
+    border:3px solid var(--ink);padding:6px 14px;display:inline-block;transform:skewX(-6deg);box-shadow:4px 4px 0 var(--ink)}
+  .ammo-h span{display:inline-block;transform:skewX(6deg)}
+  .ammo-grp{background:var(--paper2);border:3px solid var(--ink);border-radius:4px;padding:16px 18px;box-shadow:6px 6px 0 rgba(0,0,0,.85)}
+  .ammo-grp.l-cj{border-left:10px solid var(--gold)}
+  .ammo-grp.l-ed{border-left:10px solid var(--lime)}
+  .ammo-grp.l-dm{border-left:10px solid var(--violet)}
+  .ammo-grp>.gt{font-family:"Oswald",sans-serif;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--ink);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .ammo-grp.l-cj .gt{color:#9a7710} .ammo-grp.l-ed .gt{color:#1f9c30} .ammo-grp.l-dm .gt{color:var(--violet)}
+  .ammo-item{border-top:2px dashed #d8d2c2;padding-top:11px;margin-top:11px}
+  .ammo-item:first-of-type{border-top:none;padding-top:0;margin-top:0}
+  .ammo-item .ti{font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:15px;color:var(--ink);line-height:1.45;margin-bottom:6px}
+  .ammo-item .fresh{font-family:"Oswald",sans-serif;font-size:10px;font-weight:700;letter-spacing:.05em;padding:2px 7px;
+    border:1.5px solid var(--ink);margin-right:7px;vertical-align:middle;white-space:nowrap}
+  .fresh.f-new{background:var(--red);color:#fff} .fresh.f-upd{background:var(--yellow);color:var(--ink)} .fresh.f-hot{background:#e6e2d6;color:var(--ink-soft)} .fresh.f-cont{background:var(--orange);color:#fff}
+  .ammo-item .ln{font-size:13px;color:var(--ink-soft);line-height:1.6;margin:3px 0}
+  .ammo-item .ln b{color:var(--ink);font-weight:900}
+  .ammo-item .hook{font-size:13px;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:5px;padding:8px 12px;margin:7px 0}
+  .ammo-item .hook .en{font-weight:700}
+  .ammo-item .meta{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.02em;color:var(--ink-dim);margin-top:5px}
+  .ammo-item .meta a{color:var(--blue);font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--blue)}
+  .deca{font-family:"Oswald",sans-serif;font-size:10px;font-weight:700;letter-spacing:.04em;padding:1px 7px;border:1.5px solid var(--ink);
+    background:var(--lime-s);color:#1f9c30;margin-left:6px;white-space:nowrap}
+  main{max-width:880px;margin:0 auto;padding:0 26px 90px}
+  section{padding:56px 0 0;scroll-margin-top:64px}
+  .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+  .sec-head .no{font-family:"Anton",sans-serif;font-size:42px;line-height:1;color:transparent;-webkit-text-stroke:2px var(--ink)}
+  .sec-head h2{font-family:"Anton",sans-serif;font-size:30px;text-transform:uppercase;letter-spacing:.01em;
+    background:var(--ink);color:#fff;padding:3px 14px;transform:skewX(-7deg)}
+  .sec-head h2 span{display:inline-block;transform:skewX(7deg)}
+  .sec-head .accent{width:15px;height:36px;border:2px solid var(--ink);transform:skewX(-12deg)}
+  .s-ai .accent{background:var(--ai)} .s-ig .accent{background:var(--ig)} .s-rl .accent{background:var(--rl)} .s-tr .accent{background:var(--violet)} .s-ac .accent{background:var(--orange)}
+  .sec-head .en{margin-left:auto;font-family:"Oswald",sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim)}
+  .tag{display:inline-block;font-family:"Oswald",sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;
+    padding:3px 11px;text-transform:uppercase;vertical-align:middle;margin-right:8px;transform:skewX(-8deg);border:2px solid var(--ink)}
+  .tag>span{display:inline-block;transform:skewX(8deg)}
+  .tag.ai{background:var(--ai);color:#fff} .tag.ig{background:var(--ig);color:#fff} .tag.rl{background:var(--rl);color:#fff}
+  .story{background:var(--card);border:3px solid var(--ink);border-radius:4px;padding:22px 24px;margin-bottom:18px;
+    position:relative;transition:transform .14s,box-shadow .14s;box-shadow:5px 5px 0 rgba(0,0,0,.85)}
+  .story:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 rgba(0,0,0,.9)}
+  .story.ai{border-top:7px solid var(--ai)} .story.ig{border-top:7px solid var(--ig)} .story.rl{border-top:7px solid var(--rl)}
+  .story h3{font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:20px;line-height:1.4;margin-bottom:10px}
+  .story .sum{font-size:14.5px;color:var(--ink-soft);margin-bottom:13px}
+  .story .obs{font-size:14px;color:var(--ink);background:var(--paper2);border:2px solid var(--ink);border-radius:6px;padding:12px 16px;margin-bottom:16px}
+  .story .obs .lbl{font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.03em}
+  .story.ai .obs .lbl{color:var(--ai)} .story.ig .obs .lbl{color:var(--ig)} .story.rl .obs .lbl{color:#1f9c30}
+  .story .obs b{font-weight:900}
+  .footrow{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .scores{display:flex;gap:18px}
+  .score{font-family:"Oswald",sans-serif;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim)}
+  .bar{display:flex;gap:3px;margin-top:6px}
+  .bar i{width:13px;height:8px;background:#e6e2d6;border:1.5px solid var(--ink);transform:skewX(-20deg)}
+  .story.ai .bar i.on{background:var(--ai)} .story.ig .bar i.on{background:var(--ig)} .story.rl .bar i.on{background:var(--rl)}
+  .risk{font-family:"Oswald",sans-serif;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    padding:3px 11px;white-space:nowrap;transform:skewX(-8deg);border:2px solid var(--ink)}
+  .risk>span{display:inline-block;transform:skewX(8deg)}
+  .risk.low{background:var(--lime);color:#fff} .risk.mid{background:var(--yellow);color:var(--ink)} .risk.hi{background:var(--red);color:#fff}
+  .src{font-family:"Oswald",sans-serif;font-size:12px;letter-spacing:.03em;color:var(--ink-dim);align-self:center}
+  .src a{color:var(--blue);text-decoration:none;font-weight:600;border-bottom:2px solid var(--blue)}
+  .src a:hover{background:var(--yellow);border-bottom-color:var(--ink)}
+  .t2g{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;background:var(--card);
+    border:3px solid var(--ink);border-radius:4px;overflow:hidden;box-shadow:5px 5px 0 rgba(0,0,0,.85)}
+  .t2g th{font-family:"Oswald",sans-serif;text-align:left;padding:12px 14px;font-size:12px;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;color:#fff;background:var(--violet);border-bottom:3px solid var(--ink)}
+  .t2g td{padding:13px 14px;border-bottom:2px solid var(--line);color:var(--ink-soft);vertical-align:top}
+  .t2g tr:last-child td{border-bottom:none}
+  .t2g tr:hover td{background:var(--yellow-s)}
+  .t2g td:first-child{color:var(--ink);font-weight:900;width:24%}
+  .tmpl{display:inline-block;font-family:"Oswald",sans-serif;font-weight:600;background:var(--lime-s);color:#1f9c30;
+    padding:3px 10px;border-radius:4px;font-size:12px;border:2px solid var(--ink)}
+  .rk-low{color:#1f9c30;font-weight:800} .rk-mid{color:#b78a00;font-weight:800} .rk-hi{color:var(--red);font-weight:900}
+  .boards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:760px){.boards{grid-template-columns:1fr}}
+  .board{background:var(--card);border:3px solid var(--ink);border-radius:4px;overflow:hidden;box-shadow:5px 5px 0 rgba(0,0,0,.85);display:flex;flex-direction:column}
+  .board .bh{font-family:"Oswald",sans-serif;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;
+    color:#fff;padding:11px 14px;border-bottom:3px solid var(--ink);display:flex;justify-content:space-between;align-items:center}
+  .board.b-steam .bh{background:var(--blue)} .board.b-rblx .bh{background:var(--lime)} .board.b-twch .bh{background:var(--violet)}
+  .board.b-dim .bh{background:var(--ink-dim)}
+  .board .bh .metric{font-size:10px;opacity:.9;letter-spacing:.04em}
+  .board ol{list-style:none;counter-reset:r;padding:6px 0;flex:1}
+  .board li{counter-increment:r;display:flex;align-items:baseline;gap:9px;padding:7px 14px;font-size:13px;border-bottom:1px dashed #e0dccf}
+  .board li:last-child{border-bottom:none}
+  .board li::before{content:counter(r);font-family:"Oswald",sans-serif;font-weight:700;color:var(--ink-dim);width:14px;flex:none;font-size:11px}
+  .board li .nm{color:var(--ink);font-weight:700;flex:1;line-height:1.3}
+  .board li .vn{font-family:"Oswald",sans-serif;font-weight:700;color:var(--ink-soft);white-space:nowrap}
+  .board li.hot .nm::after{content:"🔥";margin-left:5px;font-size:11px}
+  .board li.up .nm::after{content:"▲";margin-left:5px;font-size:10px;color:#1f9c30}
+  .board li.down .nm::after{content:"▼";margin-left:5px;font-size:10px;color:var(--red)}
+  .board .nodata{padding:18px 14px;font-size:12.5px;color:var(--ink-soft);line-height:1.6;flex:1}
+  .board .bf{font-family:"Oswald",sans-serif;font-size:10px;letter-spacing:.03em;color:var(--ink-dim);padding:9px 14px;border-top:2px solid var(--ink)}
+  .board .bf a{color:var(--blue);font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--blue)}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .act{background:var(--card);border:3px solid var(--ink);border-radius:4px;padding:20px;transition:transform .14s,box-shadow .14s;box-shadow:5px 5px 0 rgba(0,0,0,.85)}
+  .act:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 rgba(0,0,0,.9)}
+  .act .ic{width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:14px;
+    border:2px solid var(--ink);transform:skewX(-8deg)}
+  .act .ic>span{transform:skewX(8deg)}
+  .act.a-post .ic{background:var(--blue-s)} .act.a-demo .ic{background:var(--lime-s)} .act.a-watch .ic{background:var(--violet-s)} .act.a-avoid .ic{background:var(--red-s)}
+  .act h4{font-family:"Oswald",sans-serif;font-size:15px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;margin-bottom:13px}
+  .act.a-post h4{color:var(--blue)} .act.a-demo h4{color:#1f9c30} .act.a-watch h4{color:var(--violet)} .act.a-avoid h4{color:var(--red)}
+  .act ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .act li{font-size:13.5px;color:var(--ink-soft);padding-left:18px;position:relative;line-height:1.5}
+  .act li::before{content:"▸";position:absolute;left:0;color:var(--ink);font-weight:800}
+  .evlog{margin-top:26px;background:var(--paper2);border:3px solid var(--ink);border-radius:4px;padding:18px 20px;box-shadow:5px 5px 0 rgba(0,0,0,.85);font-size:12.5px;color:var(--ink-soft)}
+  .evlog h4{font-family:"Oswald",sans-serif;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);margin-bottom:10px}
+  .evlog table{width:100%;border-collapse:collapse;font-size:11.5px}
+  .evlog td{padding:6px 8px;border-bottom:1px dashed #d8d2c2;vertical-align:top}
+  .evlog td:first-child{font-weight:700;color:var(--ink);width:30%}
+  .evlog a{color:var(--blue);text-decoration:none;border-bottom:1px solid var(--blue)}
+  .evlog .ok{color:#1f9c30;font-weight:800} .evlog .pp{color:#b78a00;font-weight:800}
+  footer{position:relative;overflow:hidden;text-align:center;padding:42px 26px;border-top:3px solid var(--ink);
+    background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff}
+  footer::before{content:"";position:absolute;inset:0;opacity:.4;background-image:radial-gradient(rgba(255,255,255,.35) 1.3px,transparent 1.3px);background-size:13px 13px}
+  footer>*{position:relative}
+  footer .fmk{width:36px;height:36px;margin:0 auto 14px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+    background:var(--yellow);border:2px solid var(--ink)}
+  footer .legend{font-family:"Oswald",sans-serif;font-size:12px;letter-spacing:.03em;max-width:660px;margin:0 auto 12px;line-height:1.9}
+  footer .legend b{background:var(--ink);padding:1px 7px}
+  footer .colophon{font-size:11px;opacity:.9;line-height:1.7}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s}
+  .reveal.in{opacity:1;transform:none}
+  @media(max-width:560px){.actions{grid-template-columns:1fr}main{padding:0 16px 60px}.hero-in{padding:40px 18px 48px}.lead{padding:20px;box-shadow:5px 5px 0 rgba(0,0,0,.85)}.sec-head .no{display:none}}
+</style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-in">
+      <div class="brand"><span class="mk"></span><span class="nm">GAME<span>GEN</span> DAILY</span></div>
+      <div class="nav-links">
+        <a href="#rank">即時熱榜</a><a href="#surge">暴衝訊號</a><a href="#early">早期訊號</a><a href="#talk">高討論文章</a><a href="#meme">迷因/遊戲</a><a href="#lab">機制靈感</a><a href="#zh">繁中熱話</a><a href="#tr">趨勢題材</a><a href="#cj">CJ題材</a><a href="#ac">建議動作</a>
+      </div>
+      <div class="nav-date">11 · 30 · MON</div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-in">
+      <div class="badge-row">
+        <span class="live"><span class="pulse"></span>Trend-to-Game Radar</span>
+        <span class="dateflag">2026 / 11 / 30 · 彈藥工廠模式 · Cyber Monday 今日 · Steam 數字 11/30 07:30 最新可用（今日）· Roblox / Twitch 今日無瀏覽器 · 來源 10+ 站</span>
+      </div>
+      <h1 class="disp"><span class="yl">GAME</span>GEN DAILY</h1>
+      <div class="zh-title">遊戲時事日報 · 彈藥工廠版</div>
+      <div class="tagline">今天最有話題性的新聞 → <b>直接餵社群產文 + CJ LinkedIn</b></div>
+
+      <div class="lead">
+        <div class="eyebrow">◆ 今日重點結論 · TOP STORY</div>
+        <p><b>今天是 Cyber Monday（2026-11-30，週一）。</b>三件業界大事同日匯聚：<b>Ubisoft 下令全員強制使用生成式 AI——每個提案都必須說明「為何不用 AI」</b>（Eurogamer + GamesIndustry.biz 確認），同週認虧並裁員加拿大 166 人；<b>Nvidia 重新任命 Jensen Huang 為 CEO</b>（Game Developer 確認），辭職數週後 Board 重啟；<b>AI 再殺死一個復古遊戲程式比賽</b>——「我根本不想給大型語言模型的輸出頒獎」（PCGamer 確認）。</p>
+        <p>今日 Steam 最大速度異動：<b>Valheim +32.1%（27,813→36,738）</b>，Cyber Monday 假日末生存遊戲衝刺；<b>Hollow Knight: Silksong 今日排名暴衝 +25（#99→#74）</b>，本週五擴充細節直播確認倒數；Rust -27.2%（80,413→58,561）今日最大跌幅，假日週末退潮。GTA 6 FOMO 效應仍在蔓延：<b>RDR2 在 GTA 6 發行後一週內，Steam 同時在線人數創歷史新高</b>（PC Gamer 確認）。</p>
+        <p>Team Ninja 本週清楚說出業界最關鍵的 AI 立場：「我們用 AI 做 QA，但如何讓遊戲好玩這件事，必須由人類決定。」Subnautica 2 下週推出首個重大更新（機甲裝＋最恐怖生物區域）。Discord 路向 IPO 需要遊戲開發者（Naavik 分析）。</p>
+        <div class="pull">▸ 今天最強切角：Ubisoft AI 強制令（CJ 首選，業界格局論述）+ Nvidia CEO 復歸（CJ 次選，AI 時代治理劇本）+ Cyber Monday 今日限時（X 首選，現在就發）+ Silksong 本週五倒數（X 次選，今日排名 +25 是鉤子）。Demo：「Cyber Monday 今天——今年最後一個集中購買觸發點，你的遊戲備戰了嗎？」</div>
+      </div>
+
+      <div class="ammo">
+        <div><span class="ammo-h"><span>📰 今日彈藥 · 頭版</span></span></div>
+
+        <div class="ammo-grp l-cj reveal">
+          <div class="gt">🎯 CJ · LinkedIn 線　TOP 2</div>
+
+          <div class="ammo-item">
+            <div class="ti"><span class="fresh f-cont">🔄 升溫中</span>Ubisoft 全員強制生成式 AI：每個提案必須說明「為何不用 AI」——業界史上最強制的 AI 採用令，同週認虧裁員加拿大 166 人</div>
+            <div class="ln"><b>新聞事實：</b>Eurogamer 確認（約 2026-11-26）：Ubisoft 要求公司全員在每個提案中說明「為何不使用生成式 AI」。GamesIndustry.biz 同日確認：「Ubisoft staff must justify not using generative AI in pitches, report claims」。同週 Game Developer 確認：Ubisoft misses forecast and bets big on AI development；Ubisoft 裁員加拿大 166 人（蒙特婁＋魁北克市）。複合訊號：業界迄今最強制的 AI 採用令，同時伴隨財務虧損與人員縮減。（來源摘要層）</div>
+            <div class="ln"><b>GameGen 角度：</b>Ubisoft 強制 AI 令是業界「AI 優先」壓力最清晰的公開訊號——它讓中小型工作室無法再以「我們還沒準備好」為由緩行。<b>採用 AI 的壓力是由上而下的，而 GameGen 的 AI 工作流是由內建立的，這個差距正在成為競爭優勢。</b>換皮邏輯的相對優勢：已在 AI 輔助生成工作流中運作，不需要從零建立 AI 採用制度。</div>
+            <div class="hook"><span class="en">Hook (EN):</span> "Ubisoft just made generative AI mandatory company-wide. Every pitch now requires an explanation for NOT using AI. This is happening while they're missing forecasts and laying off 166 people in Canada. The industry's largest publishers aren't asking if AI fits their workflow — they're requiring teams to justify any deviation. Studios that built AI-native processes from the start aren't facing this mandate. They already live there."<br><span style="color:var(--ink-dim)">中譯：Ubisoft 剛下令公司全員強制使用生成式 AI。每個提案都必須說明「為何不用 AI」。這發生在他們認虧並在加拿大裁員 166 人的同一週。最大的發行商不再問 AI 是否適合——他們在要求員工解釋為何不用。一開始就以 AI 原生流程運作的工作室，不需要面對這個命令，因為他們早就在那裡了。</span></div>
+            <div class="meta">去賭場化 ✅　來源 <a href="https://www.eurogamer.net/ubisoft-reportedly-goes-all-in-on-company-wide-generative-ai-use-and-if-developers-dont-want-to-use-it-they-have-to-explain-why-in-detail" target="_blank">Eurogamer ↗</a> / <a href="https://www.gamesindustry.biz/ubisoft-staff-must-justify-not-using-generative-ai-in-pitches-report-claims" target="_blank">GamesIndustry.biz ↗</a>　pub 2026-11-26　partial（摘要層）</div>
+          </div>
+
+          <div class="ammo-item">
+            <div class="ti"><span class="fresh f-new">🆕 今天新</span>Nvidia 重新任命 Jensen Huang 為 CEO——辭職數週後 Board 重啟，AI 時代最大半導體公司的治理重組劇本</div>
+            <div class="ln"><b>新聞事實：</b>Game Developer 確認（2026-11-30 heat_latest 今日）：「Nvidia reinstates Jensen Huang as CEO weeks after his resignation」。背景：Jensen Huang 因緋聞與董事會調查於數週前宣布辭職（PC Gamer 2026-11-09 確認）。今日 Game Developer 確認 Board 重新任命。Nvidia 是當前 AI 運算業的核心基礎設施商，CEO 更替動向對整個科技產業鏈有直接影響。（來源摘要層）</div>
+            <div class="ln"><b>GameGen 角度：</b>Jensen Huang 的辭職與復職，說明 AI 時代最關鍵的硬體公司面臨治理不穩定的現實。<b>AI 工具鏈的底層穩定性比單一公司的治理決策更重要，工作流應建立在多工具可互換的基礎上。</b>當 AI 運算業的領導人治理出現震盪，業界的投資者、合作方、開發商都面臨短期不確定性——但核心基礎設施需求不會因為 CEO 變動而消失。</div>
+            <div class="hook"><span class="en">Hook (EN):</span> "Nvidia just reinstated Jensen Huang as CEO — weeks after his resignation. The company that powers most of the AI industry's compute infrastructure had its top leadership in flux, then reversed. This isn't just a corporate story — it's a signal about how fragile the governance layer is beneath the AI boom. For game developers: the tools you rely on have human dependencies. The studios with diversified AI workflows aren't betting on a single person or a single company."<br><span style="color:var(--ink-dim)">中譯：Nvidia 剛重新任命 Jensen Huang 為 CEO——辭職數週後撤回決定。支撐 AI 產業大部分運算基礎設施的公司，高層治理出現震盪後又反轉。這不只是企業新聞，而是 AI 繁榮底層治理有多脆弱的訊號。建立在多工具可互換基礎上的工作室，不是把賭注壓在單一人物或公司。</span></div>
+            <div class="meta">去賭場化 ✅　來源 <a href="https://www.gamedeveloper.com/business/nvidia-reinstates-jensen-huang-as-ceo" target="_blank">Game Developer ↗</a>　pub 2026-11-30　partial（摘要層）</div>
+          </div>
+        </div>
+
+        <div class="ammo-grp l-ed reveal">
+          <div class="gt">📣 小編 · X 線　TOP 3</div>
+
+          <div class="ammo-item">
+            <div class="ti"><span class="fresh f-new">🆕 今天新</span>Cyber Monday 今天——Valheim Steam 暴衝 +32.1%（27,813→36,738）今日最大速度異動，生存遊戲假日末峰<span class="deca">去賭場化 OK</span></div>
+            <div class="ln"><b>事實：</b>heat_latest.json（2026-11-30T07:30+08:00）steam_velocity 直接確認：<b>Valheim 在線 36,738，前日 27,813，漲幅 +32.1%</b>，為今日 Steam 在線最大漲幅。今日是 Cyber Monday（2026-11-30，週一），為年度最後一個主要假日購物觸發點。同日 Silksong 排名躍升 +25（#99→#74），Stardew Valley +1.2%（39,158→39,622）穩定。今日最大下跌：Rust -27.2%（80,413→58,561），假日週末退潮。（JSON 直接確認）</div>
+            <div class="ln"><b>GameGen 角度：</b>Valheim 在 Cyber Monday 當天暴衝，說明假日末購買力在生存/沙盒類型特別強。這個類型的玩家往往在「我終於有時間玩了」的長假快結束時做出購買決定。<b>今天發 Cyber Monday 配文仍然有效，但要在中午前發完——下午購買決策密度開始下降。</b></div>
+            <div class="hook"><span class="en">Hook (EN):</span> "Valheim surged 32.1% on Steam today — Cyber Monday. The survival game that's been around for years still spikes when people finally have time to play. It's not just discounts — it's permission to commit. 'I'll finally have time for this' is the strongest buying trigger of the holiday season. Post your Cyber Monday content now — this window closes by afternoon."<br><span style="color:var(--ink-dim)">中譯：Valheim 今日 Cyber Monday Steam 暴衝 +32.1%。推動 Cyber Monday 購買的不只是折扣——而是「允許自己認真玩了」。「我終於有時間玩這個了」是假日購物季最強的購買觸發器。現在就發 Cyber Monday 配文——這個窗口下午就關。</span></div>
+            <div class="meta">來源 heat_latest.json steam_velocity（2026-11-30T07:30）直接確認　<strong>yes</strong>（JSON 直接數字）　<a href="https://store.steampowered.com/app/892970" target="_blank">Valheim Steam ↗</a></div>
+          </div>
+
+          <div class="ammo-item">
+            <div class="ti"><span class="fresh f-cont">🔄 升溫中</span>AI 殺死又一個復古遊戲程式比賽：「我根本不想給大型語言模型的輸出頒獎」<span class="deca">去賭場化 OK</span></div>
+            <div class="ln"><b>事實：</b>PC Gamer 確認（2026-11-25）：「AI kills another coding competition: 'I was not at all interested in giving awards to the output of large language models'」。摘要指出：復古遊戲開發領域今年被 LLM 能力大幅改變，越來越多遊戲在開發鏈中引入 AI 元素，競賽主辦方宣告不再接受 AI 輸出作品參賽。這是繼多個創意競賽調整規則後，另一個具體的「AI vs 人類創意」邊界事件。（來源摘要層）</div>
+            <div class="ln"><b>GameGen 角度：</b>復古遊戲程式比賽主辦方宣告「不想給 LLM 輸出頒獎」，說明在技術性創意社群裡，「AI 生成」等於「作弊」的共識正在鞏固。<b>「AI 輔助工作流」和「AI 替代創意」在社群認知中是完全不同的東西。保持「AI 是工具，人是創作者」的立場，在這個時刻有更清晰的文化背景可以錨定。</b></div>
+            <div class="hook"><span class="en">Hook (EN):</span> "A retro game coding competition just shut down because of AI: 'I was not interested in giving awards to the output of large language models.' This is happening globally. The question for every developer: when you use AI, are you enhancing your creativity, or replacing it? That answer is what separates you from the tool."<br><span style="color:var(--ink-dim)">中譯：一個復古遊戲程式比賽剛因 AI 而關閉：「我根本不想給大型語言模型的輸出頒獎。」這在全球創意競賽中持續發生。對每個開發者的問題：當你用 AI 時，你是在增強你的創意，還是取代它？這個問題的答案，就是讓你和工具本身不同的東西。</span></div>
+            <div class="meta">去賭場化 ✅　來源 <a href="https://www.pcgamer.com/software/ai/ai-kills-another-coding-competition-i-was-not-at-all-interested-in-giving-awards-to-the-output-of-large-language-models/" target="_blank">PC Gamer ↗</a>　pub 2026-11-25　partial（摘要層）</div>
+          </div>
+
+          <div class="ammo-item">
+            <div class="ti"><span class="fresh f-cont">🔄 升溫中</span>Team Ninja：「我們用 AI 做 QA——但如何讓遊戲好玩這件事，必須由人類決定」<span class="deca">去賭場化 OK</span></div>
+            <div class="ln"><b>事實：</b>PC Gamer 確認（2026-11-28）：Team Ninja 製作人稱 Nioh 工作室使用 AI「streamline certain workflows」，但堅持「deciding how to craft the game and what makes it enjoyable must be done by humans」。Kotaku 確認（2026-11-26）：Team Ninja Is Using AI For Quality Assurance, But Insists Creative Choices 'Must Be Done By Humans'。兩源均確認 Team Ninja（Nioh、Wo Long 開發商）明確區分：AI 用於 QA 流程效率化，創意決策（遊戲性、好玩性判斷）仍由人類負責。（來源摘要層）</div>
+            <div class="ln"><b>GameGen 角度：</b>Team Ninja 的立場是業界迄今最清晰的「AI 使用正向標準」之一。<b>「什麼是好玩的」這個核心判斷永遠由人決定，AI 加速生成和執行——這個立場和 GameGen 的工作流高度一致。</b>能夠清楚說出這條邊界的工作室，在設定一個未來五年定義工具和創意差距的標準。</div>
+            <div class="hook"><span class="en">Hook (EN):</span> "Team Ninja said it out loud: 'We use AI for QA. But deciding what makes a game enjoyable must be done by humans.' This is the clearest public statement from a mid-sized studio on where the line is. It's not anti-AI — it's pro-human. Studios that can articulate this boundary aren't just being philosophical. They're setting a standard that will define the difference between tools and creativity for the next five years."<br><span style="color:var(--ink-dim)">中譯：Team Ninja 公開說出來了：「我們用 AI 做 QA。但決定遊戲什麼地方好玩，必須由人類負責。」這不是反 AI，而是挺人類。能夠清楚說出這條邊界的工作室，在設定一個未來五年定義工具和創意差距的標準。</span></div>
+            <div class="meta">去賭場化 ✅　來源 <a href="https://www.pcgamer.com/gaming-industry/game-development/team-ninja-producer-says-the-nioh-studio-uses-ai-to-streamline-certain-workflows-but-insists-deciding-how-to-craft-the-game-and-what-makes-it-enjoyable-must-be-done-by-humans/" target="_blank">PC Gamer ↗</a> / <a href="https://kotaku.com/team-ninja-ai-qa-difficulty-nioh-wo-long-koei-temco-capcom-2001000539" target="_blank">Kotaku ↗</a>　pub 2026-11-28　partial（摘要層）</div>
+          </div>
+        </div>
+
+        <div class="ammo-grp l-dm reveal">
+          <div class="gt">🕹️ Demo 線　TOP 1</div>
+          <div class="ammo-item">
+            <div class="ti"><span class="fresh f-new">🆕 今天新</span>Silksong 本週五擴充細節直播——今日排名暴衝 +25（#99→#74），倒數計時最好的鉤子就是今天<span class="deca">去賭場化 OK</span></div>
+            <div class="ln"><b>玩法概念：</b>今天（Cyber Monday，週一）是本週五直播前最強的「倒數鉤子」時機。熱玩榜今日確認 Silksong 再升 +25（#99→#74），連兩天上升——玩家的預熱效應已在進行中。今日最強的 Demo 情緒：<b>「你等 Silksong 多久了？」</b>——把「本週五倒數 4 天」和「今日排名 +25」這兩個數字放在一起，就是一則完整的社群觸覺貼文。配文：「Silksong 擴充細節本週五。今日 Steam 排名再漲 +25。最長等待的 IP，不需要廣告——玩家自己移動排行榜。」</div>
+            <div class="ln"><b>為何是今天：</b>本週五直播前的「倒數」窗口，今天（週一）是第一天——情感密度最高的時刻通常是「倒數剛開始」和「倒數結束前夕」。今天發「本週五前 4 天」配文，比週四才發效果更強。⚠️ 不使用 Team Cherry / Silksong 任何截圖或品牌素材。</div>
+            <div class="meta">⚠️ 不使用任何品牌商品圖像或商標　模板：Silksong 倒數 4 天 / 排名 +25 鉤子</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 01 即時熱榜 -->
+    <section id="rank">
+      <div class="sec-head s-rl reveal"><span class="accent"></span><span class="no disp">01</span><h2><span>即時熱榜</span></h2><span class="en">Live Charts</span></div>
+      <div class="boards reveal">
+        <div class="board b-steam">
+          <div class="bh"><span>STEAM 在線</span><span class="metric">今日（11/30）07:30 最新</span></div>
+          <ol>
+            <li class="hot"><span class="nm">Counter-Strike: GO</span><span class="vn">575K -17.1%</span></li>
+            <li><span class="nm">Dota 2</span><span class="vn">450K -14.1%</span></li>
+            <li><span class="nm">Team Fortress 2</span><span class="vn">90.8K -4.9%</span></li>
+            <li><span class="nm">PUBG: BATTLEGROUNDS</span><span class="vn">86.6K -14.2%</span></li>
+            <li><span class="nm">Cyberpunk 2077</span><span class="vn">79.4K -7.0%</span></li>
+            <li class="up"><span class="nm">Marvel Rivals</span><span class="vn">64.2K +1.3%</span></li>
+          </ol>
+          <div class="bf">Steam 官方 API · 11/30 07:30 · <a href="https://store.steampowered.com/charts/mostplayed" target="_blank">原始 ↗</a>　注：Valheim #14 今日 +32.1%（27,813→36,738）🔥 最大速度異動</div>
+        </div>
+        <div class="board b-rblx">
+          <div class="bh"><span>ROBLOX CCU</span><span class="metric">今日資料不足</span></div>
+          <div class="nodata">今日無瀏覽器工具，無法即時連線 roblox.com/charts。Cyber Monday 當天通常休閒/購物類主題遊戲小幅上升，今日具體數字尚未更新。</div>
+          <div class="bf">⚠️ 今日資料不足 · <a href="https://www.roblox.com/charts" target="_blank">原始 ↗</a></div>
+        </div>
+        <div class="board b-dim">
+          <div class="bh"><span>TWITCH 觀看</span><span class="metric">今日資料不足</span></div>
+          <div class="nodata">今日無瀏覽器工具，無法即時連線 TwitchTracker。Cyber Monday 後週一通常直播整體進入間歇期，今日具體數字尚未更新。</div>
+          <div class="bf">⚠️ 今日資料不足 · <a href="https://twitchtracker.com/games" target="_blank">原始 ↗</a></div>
+        </div>
+      </div>
+      <div class="story rl reveal" style="margin-top:18px;padding:14px 18px;font-size:13px;color:var(--ink-soft)">
+        今日（11/30）Steam 熱度雷達數字為今日 07:30 最新數據。<b>最大速度異動：Valheim +32.1%（27,813→36,738）今日最強漲幅，Cyber Monday 生存遊戲末峰；Stardew Valley +1.2%（39,158→39,622）穩定；Marvel Rivals +1.3%。今日最大跌幅：Rust -27.2%（80,413→58,561）、War Thunder -22.7%（43,718→33,802）、CS:GO -17.1%——假日週末退潮。</b>熱玩榜最大排名上升：Hollow Knight: Silksong +25 名（#99→#74 連兩天）、PEAK +7、Witcher 3 Remastered +5、Forza Horizon 5 +5。熱賣新品：CoD: Modern Warfare 4、Warhammer 40K: Dawn of War IV Commander Edition。Roblox / Twitch 今日無瀏覽器工具，均標記「資料不足」。
+      </div>
+    </section>
+
+    <!-- 02 暴衝訊號 -->
+    <section id="surge">
+      <div class="sec-head s-ig reveal"><span class="accent"></span><span class="no disp">02</span><h2><span>暴衝訊號</span></h2><span class="en">Surge Signals</span></div>
+
+      <article class="story ig reveal">
+        <h3><span class="tag ig"><span>Cyber Monday 訊號</span></span>Valheim 今日 Steam +32.1%（27,813→36,738）——今日最大速度異動，Cyber Monday 假日末生存遊戲衝刺</h3>
+        <div class="sum">heat_latest.json（2026-11-30T07:30）直接確認：<b>Valheim 在線 36,738，前日 27,813，+32.1%</b>，為今日 Steam 在線最大漲幅（排名 #14）。今日是 Cyber Monday（2026-11-30，週一），假日購物季最後一個主要促銷日。同日 Stardew Valley +1.2%（39,158→39,622）穩定，Marvel Rivals +1.3%（63,402→64,211）微漲——假日末購買力主要集中在長時數的沙盒/生存/農場類型。</div>
+        <div class="obs"><span class="lbl">GameGen 觀察：</span>Valheim 是「有時間才玩」型遊戲的典型——需要投入大量時間的 open world 生存類。<b>Cyber Monday 當天爆衝，說明這個類型的購買決定往往在假日快結束時做出：「長假剩最後一天，我值得買這個」。</b>這個心理機制對任何「沉浸型/長時數」遊戲都有啟示：假日的最後一天，不是備戰最後一天，而是購買密度最高的一天。</div>
+        <div class="footrow">
+          <div class="scores">
+            <div class="score">相關性<div class="bar" data-v="4"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">分享<div class="bar" data-v="4"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">可玩<div class="bar" data-v="3"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">風險<div style="margin-top:5px"><span class="risk low"><span>低</span></span></div></div>
+          </div>
+          <div class="src">STEAM 官方 API · 11/30 07:30 · <a href="https://store.steampowered.com/app/892970" target="_blank">Valheim ↗</a></div>
+        </div>
+      </article>
+
+      <article class="story ig reveal">
+        <h3><span class="tag ig"><span>Silksong 熱度</span></span>Hollow Knight: Silksong 今日排名暴衝 +25（#99→#74）——連兩天躍升，本週五擴充細節直播前最強預熱</h3>
+        <div class="sum">heat_latest.json（2026-11-30T07:30）steam_movers.rank_jumps 直接確認：<b>Hollow Knight: Silksong（appid 1030300）今日排名 74，昨日排名 99，跳升 +25 名</b>，為今日 Steam 最大排名躍升。背景：Silksong 昨日（11/29）才新入 Steam 熱玩榜 #99，今日再升 +25——GameSpot 昨日確認本週五直播公布擴充「Sea of Sorrow」細節。兩天合計從無排名到 #74，純社群預熱效應，無付費推廣。</div>
+        <div class="obs"><span class="lbl">GameGen 觀察：</span>Silksong 兩天內從無排名暴衝至熱玩榜 #74，說明：<b>直播公布倒數本身就是一個 social proof 觸發器。</b>玩家不需要等到本週五才開始關注，「知道本週五有消息」這件事就足以把排名推上去。對獨立遊戲發行策略的啟示：宣告「什麼時候有消息」比「今天揭曉」更能建立持續的熱度曲線。</div>
+        <div class="footrow">
+          <div class="scores">
+            <div class="score">相關性<div class="bar" data-v="5"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">分享<div class="bar" data-v="5"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">可玩<div class="bar" data-v="2"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">風險<div style="margin-top:5px"><span class="risk low"><span>低 · 不引用品牌素材</span></span></div></div>
+          </div>
+          <div class="src">STEAM 官方 API · 11/30 07:30 · <a href="https://store.steampowered.com/app/1030300" target="_blank">Silksong ↗</a> / <a href="https://www.gamespot.com/articles/hollow-knight-silksongs-first-expansion-details-coming-friday-heres-how-to-watch/" target="_blank">GameSpot ↗</a></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 03 早期訊號 -->
+    <section id="early">
+      <div class="sec-head s-rl reveal"><span class="accent"></span><span class="no disp">03</span><h2><span>早期訊號</span></h2><span class="en">Up-and-Coming</span></div>
+      <article class="story ig reveal">
+        <h3><span class="tag ig"><span>早期</span></span>Silksong 擴充「Sea of Sorrow」本週五 / Subnautica 2 下週重大更新 / Warframe Tau 十二月初</h3>
+        <div class="sum">三個早期訊號。<b>GameSpot 確認（2026-11-29）：Hollow Knight: Silksong 首個擴充「Sea of Sorrow」本週五直播細節</b>，今日 Steam 排名再暴衝 +25（#99→#74）——社群熱度已先行。<b>RPS / PC Gamer 確認（2026-11-29）：Subnautica 2 下週推出首個重大更新</b>，包含機甲裝、全新 Leviathan 區域（「讓玩家不舒服到極點」的恐怖生物）。<b>RPS 確認：Warframe Tau 更新 12 月初上線</b>，Digital Extremes 形容規模「幾乎足以稱為正傳」，包含第二個太陽系。</div>
+        <div class="obs"><span class="lbl">GameGen 觀察：</span>三個早期訊號全在 12 月前集中亮相。<b>今天（Cyber Monday）後，業界進入 12/1–12/16 間歇期（無 Sale），這是年度最被低估的內容競爭窗口——沒有 Sale 的週，玩家的注意力由內容驅動而非價格驅動。</b>Silksong + Subnautica 2 + Warframe Tau + TGA（通常 12 月第二週）集中在這段，GameGen 社群貼文的曝光機會極大。</div>
+        <div class="footrow">
+          <div class="scores">
+            <div class="score">相關性<div class="bar" data-v="4"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">分享<div class="bar" data-v="3"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">可玩<div class="bar" data-v="2"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">風險<div style="margin-top:5px"><span class="risk low"><span>低</span></span></div></div>
+          </div>
+          <div class="src"><a href="https://www.gamespot.com/articles/hollow-knight-silksongs-first-expansion-details-coming-friday-heres-how-to-watch/" target="_blank">GameSpot ↗</a> / <a href="https://www.rockpapershotgun.com/subnautica-2-will-be-getting-its-first-big-update-next-week-introducing-a-leviathan-thats-too-big-for-comfort-an-amphibious-mech-suit-and-more" target="_blank">RPS Subnautica 2 ↗</a> / <a href="https://www.rockpapershotgun.com/warframe-is-ready-to-welcome-you-to-its-second-solar-system-as-its-big-free-tau-update-gets-an-early-december-release-date" target="_blank">RPS Warframe ↗</a></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 04 高討論文章 -->
+    <section id="talk">
+      <div class="sec-head s-tr reveal"><span class="accent"></span><span class="no disp">04</span><h2><span>高討論文章</span></h2><span class="en">Buzz / Reads</span></div>
+
+      <article class="story ai reveal">
+        <h3><span class="tag ai"><span>AI 義務化</span></span>Ubisoft 強制全員用生成式 AI——每個提案必須說明「為何不用 AI」，業界史上最清晰的 AI 採用命令</h3>
+        <div class="sum">Eurogamer 確認（約 2026-11-26）：Ubisoft 要求公司全員在每個提案中說明「為何不使用生成式 AI」。GamesIndustry.biz 同日確認：「Ubisoft staff must justify not using generative AI in pitches, report claims」。同週 Game Developer：Ubisoft misses forecast and bets big on AI development。GamesIndustry.biz：Ubisoft 裁員加拿大 166 人。四個訊號在同一週出現：AI 強制令 + 財務虧損 + 裁員 + 加倍 AI 投資。</div>
+        <div class="obs"><span class="lbl">GameGen 觀察：</span>Ubisoft 是業界第一個把「不用 AI 需要解釋」寫進提案流程的主要發行商。<b>這個決策說明：對大型工作室來說，AI 整合已不再是「是否要做」的問題，而是「如何說明你在做」的問題。</b>對中小型工作室和獨立開發者的啟示：你的 AI 工作流透明度，將越來越成為合作夥伴和投資方的評估標準之一。</div>
+        <div class="footrow">
+          <div class="scores">
+            <div class="score">相關性<div class="bar" data-v="5"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">分享<div class="bar" data-v="5"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">可玩<div class="bar" data-v="1"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">風險<div style="margin-top:5px"><span class="risk low"><span>低</span></span></div></div>
+          </div>
+          <div class="src">EUROGAMER · <a href="https://www.eurogamer.net/ubisoft-reportedly-goes-all-in-on-company-wide-generative-ai-use-and-if-developers-dont-want-to-use-it-they-have-to-explain-why-in-detail" target="_blank">↗</a> / GAMESINDUSTRY.BIZ · <a href="https://www.gamesindustry.biz/ubisoft-staff-must-justify-not-using-generative-ai-in-pitches-report-claims" target="_blank">↗</a></div>
+        </div>
+      </article>
+
+      <article class="story ai reveal">
+        <h3><span class="tag ai"><span>Nvidia 治理劇本</span></span>Nvidia 重新任命 Jensen Huang 為 CEO——辭職數週後 Board 重啟，AI 半導體業最大治理戲劇性一幕</h3>
+        <div class="sum">Game Developer 確認（2026-11-30 今日）：「Nvidia reinstates Jensen Huang as CEO weeks after his resignation」。背景：Jensen Huang 於數週前因緋聞與調查宣布辭職（PC Gamer 2026-11-09 確認）。今日 Game Developer 確認 Board 重新任命。Nvidia 是 AI 運算業核心基礎設施商——GPT、Gemini、Stable Diffusion、遊戲 AI 工具鏈均依賴 Nvidia GPU，CEO 更替對整個科技生態系有直接影響。</div>
+        <div class="obs"><span class="lbl">GameGen 觀察：</span>Jensen Huang 復職說明：在 AI 繁榮高峰期，最大半導體公司不願在治理不確定性中繼續運作。<b>這個事件提醒：AI 工具鏈的底層穩定性比單一公司的治理決策更重要——但人的變數永遠存在。</b>對遊戲開發者的建議：建立在多工具可互換基礎上的 AI 工作流，比押注單一供應商更有彈性。</div>
+        <div class="footrow">
+          <div class="scores">
+            <div class="score">相關性<div class="bar" data-v="4"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">分享<div class="bar" data-v="4"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">可玩<div class="bar" data-v="1"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">風險<div style="margin-top:5px"><span class="risk low"><span>低</span></span></div></div>
+          </div>
+          <div class="src">GAME DEVELOPER · <a href="https://www.gamedeveloper.com/business/nvidia-reinstates-jensen-huang-as-ceo" target="_blank">原文 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="story ig reveal">
+        <h3><span class="tag ig"><span>GTA6 FOMO 效應</span></span>GTA 6 FOMO 推動 RDR2 創 Steam 歷史最高同時在線——發行一週，溢出效應仍在蔓延</h3>
+        <div class="sum">PC Gamer 確認（2026-11-30 今日）：「GTA 6 FOMO has given Red Dead Redemption 2 its highest Steam concurrent player count ever」。GTA 6 發行已一週（2026-11-19 上市），仍在驅動同系列其他作品的 Steam 熱度。同日 PC Gamer 確認：「Rockstar 'completely rewrote' GTA 6's vehicle simulation and it's why flying planes is harder than ever before」（遊戲深度報導持續熱）。GamesIndustry.biz 確認：一週效應分析——「GTA 6's success is limited by console install base, future rests on PC」。</div>
+        <div class="obs"><span class="lbl">GameGen 觀察：</span>RDR2 因為 GTA 6 創歷史最高在線，說明 Rockstar 的「IP 家族效應」——玩一款新作之前，先把沒玩過的舊作補完。<b>這個效應對換皮開發的啟示：建立一個主題/風格一致的 IP 家族，不是奢侈品，而是每次大型發行都可以激活整個家族的長期資產。</b></div>
+        <div class="footrow">
+          <div class="scores">
+            <div class="score">相關性<div class="bar" data-v="3"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">分享<div class="bar" data-v="4"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">可玩<div class="bar" data-v="1"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">風險<div style="margin-top:5px"><span class="risk low"><span>低 · 不引用 GTA/RDR IP 素材</span></span></div></div>
+          </div>
+          <div class="src">PC GAMER · <a href="https://www.pcgamer.com/games/grand-theft-auto/gta-6-fomo-has-given-red-dead-redemption-2-its-highest-steam-concurrent-player-count-ever/" target="_blank">↗</a></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 05 迷因 -->
+    <section id="meme">
+      <div class="sec-head s-ai reveal"><span class="accent"></span><span class="no disp">05</span><h2><span>迷因 / 迷因遊戲</span></h2><span class="en">Meme &amp; Meme Games</span></div>
+
+      <article class="story ai reveal">
+        <h3><span class="tag ai"><span>AI 比賽梗</span></span>AI 殺死又一個程式比賽：「我根本不想給大型語言模型的輸出頒獎」——最強迷因化現實句子</h3>
+        <div class="sum">PC Gamer 確認（2026-11-25）：「AI kills another coding competition: 'I was not at all interested in giving awards to the output of large language models'」。摘要指出：復古遊戲開發領域今年被 LLM 能力大幅改變，競賽主辦方宣告不再接受 AI 輸出作品參賽。這句話——「I was not interested in giving awards to the output of LLMs」——因語氣直白、態度鮮明，在開發者社群中有極高的可引用性（quotability）。</div>
+        <div class="obs"><span class="lbl">GameGen 觀察：</span>「主辦方拒絕給 LLM 輸出頒獎」這個事件的梗感在於：它把 AI vs 人類創意的抽象辯論，濃縮成一句非常有個性的直白表達。<b>對 X 貼文的建議：引用這句話配「你覺得 AI 生成的遊戲應不應該參加創意競賽？」投票，可以引發高互動。</b>對獨立社群的 GameGen 切角：我們的遊戲是「人類決定什麼好玩，AI 幫你更快做到」——這正是讓作品能站在主辦方接受那一側的核心差距。</div>
+        <div class="footrow">
+          <div class="scores">
+            <div class="score">相關性<div class="bar" data-v="3"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">分享<div class="bar" data-v="5"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">可玩<div class="bar" data-v="2"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">風險<div style="margin-top:5px"><span class="risk low"><span>低 · 不複製競賽 IP</span></span></div></div>
+          </div>
+          <div class="src">PC GAMER · <a href="https://www.pcgamer.com/software/ai/ai-kills-another-coding-competition-i-was-not-at-all-interested-in-giving-awards-to-the-output-of-large-language-models/" target="_blank">原文 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="story ai reveal">
+        <h3><span class="tag ai"><span>Itch 迷因</span></span>「This Role: You are Capybara / Hamster」雙雙持續熱榜——itch.io 動物角色扮演公式持續穩定</h3>
+        <div class="sum">heat_latest.json（itch_io 資料）確認：<b>「This Role: You are Capybara」</b>（seenthai.itch.io）和 <b>「This Role: You are Hamster」</b>（同開發者）同時持續出現在 itch.io meme 熱榜。同榜今日仍有：Kill the Ice Age Baby Adventure、Freddy Fazbear's Dating Simulator、CaseOh's Basics。itch.io viral 榜新增：StreamRush（wacky.itch.io）——串流/直播主題輕度遊戲。</div>
+        <div class="obs"><span class="lbl">GameGen 觀察：</span>Capybara 和 Hamster 雙版本持續在榜說明「換角色外殼、複用相同核心」是可持續策略。新入 viral 榜的 StreamRush（串流主題）與 Cyber Monday 當天的「直播/社群媒體消費」文化有高度共鳴——<b>讓玩家扮演「直播主/串流主」的遊戲在內容消費高峰期特別有傳播力。</b>GameGen 換皮邏輯：換一個高辨識度的視覺外殼，複用相同的遊戲核心。</div>
+        <div class="footrow">
+          <div class="scores">
+            <div class="score">相關性<div class="bar" data-v="3"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">分享<div class="bar" data-v="3"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">可玩<div class="bar" data-v="2"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">風險<div style="margin-top:5px"><span class="risk low"><span>低 · 不引用 IP 品牌</span></span></div></div>
+          </div>
+          <div class="src">ITCH.IO MEME CHART · <a href="https://seenthai.itch.io/this-role-you-are-capybara" target="_blank">水豚版 ↗</a> / <a href="https://wacky.itch.io/streamrush" target="_blank">StreamRush ↗</a></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 06 機制靈感庫 -->
+    <section id="lab">
+      <div class="sec-head s-rl reveal"><span class="accent"></span><span class="no disp">06</span><h2><span>機制靈感庫</span></h2><span class="en">Mechanic Lab</span></div>
+      <div class="boards reveal">
+        <div class="board b-rblx">
+          <div class="bh"><span>本日可借用機制</span><span class="metric">itch.io + 今日新聞衍生</span></div>
+          <ol>
+            <li class="hot"><span class="nm">Cyber Monday 今天（今日首選）</span><span class="vn">假日末購買力</span></li>
+            <li class="hot"><span class="nm">「本週五倒數 4 天」Silksong 鉤子</span><span class="vn">宣告式預熱</span></li>
+            <li class="up"><span class="nm">「AI 是工具，人是創作者」立場宣言</span><span class="vn">Team Ninja 範本</span></li>
+            <li><span class="nm">Ubisoft AI 強制令——AI 透明度壓力</span><span class="vn">業界格局論述</span></li>
+            <li><span class="nm">IP 家族效應（GTA 6 FOMO → RDR2 歷史新高）</span><span class="vn">跨作品激活</span></li>
+          </ol>
+          <div class="bf">今日新聞衍生 · 11/30 · <a href="https://itch.io/games/tag-viral" target="_blank">原始 ↗</a></div>
+        </div>
+      </div>
+
+      <article class="story rl reveal" style="margin-top:18px">
+        <h3><span class="tag rl"><span>洞察</span></span>「Cyber Monday 後 12/1–12/16 間歇期」——Silksong + Subnautica 2 + Warframe Tau + TGA 四個事件集中 12 月，間歇期是最強內容窗口</h3>
+        <div class="sum">今天（Cyber Monday 11/30）後，業界進入 12/1–12/16 間歇期（無 Sale）。四個重要事件集中在此：<b>Silksong 擴充「Sea of Sorrow」本週五（12/5 前後）；Subnautica 2 首個重大更新下週；Warframe Tau 十二月初；TGA（通常 12 月第二週）。</b>Steam Winter Sale 12/17 開始。</div>
+        <div class="obs"><span class="lbl">GameGen 觀察：</span>12/1–12/16 是年度最被低估的內容競爭窗口。<b>沒有 Sale 的週，玩家的注意力由內容驅動而非價格驅動——加上 Silksong、Subnautica 2、Warframe Tau、TGA 等大型事件集中在這段，GameGen 社群貼文的曝光機會極大。</b>今天就要開始規劃 12/1–12/16 內容日曆，現在開始執行。</div>
+        <div class="footrow">
+          <div class="scores">
+            <div class="score">相關性<div class="bar" data-v="5"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">分享<div class="bar" data-v="4"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">可玩<div class="bar" data-v="4"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">風險<div style="margin-top:5px"><span class="risk low"><span>低 · 追蹤研究，不複製品牌</span></span></div></div>
+          </div>
+          <div class="src">GAMESPOT / RPS / PCGAMER · 多源確認 · Steam Winter Sale 12/17</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 07 繁中 Threads 熱話 -->
+    <section id="zh">
+      <div class="sec-head s-ig reveal"><span class="accent"></span><span class="no disp">07</span><h2><span>繁中 Threads 熱話</span></h2><span class="en">TW Threads</span></div>
+      <div class="story ig reveal" style="padding:18px 20px">
+        <h3 style="margin-bottom:10px"><span class="tag ig"><span>繁中熱話</span></span>今日繁中 Threads：今日資料不足</h3>
+        <div class="sum" style="margin-bottom:0">今日無瀏覽器工具，無法即時連線 Threads 搜尋繁中遊戲圈貼文。根據今日業界背景，繁中遊戲社群可能討論：<b>Cyber Monday 購買指南</b>（BG3、Path of Exile 2、Cyberpunk 2077 等特賣建議）、<b>GTA 6 玩後感持續</b>（台灣 PS5 玩家討論度高，仍在 D+11）、<b>Ubisoft AI 強制令</b>（台灣開發者社群對「強制使用 AI」有高度反應）、<b>Silksong 擴充「Sea of Sorrow」本週五</b>（台灣獨立遊戲社群高熱度）。<b>今日繁中 Threads 具體熱話無法查證，以業界背景作參考。</b></div>
+      </div>
+    </section>
+
+    <!-- 08 Trend-to-Game 題材 -->
+    <section id="tr">
+      <div class="sec-head s-tr reveal"><span class="accent"></span><span class="no disp">08</span><h2><span>Trend-to-Game 題材</span></h2><span class="en">Scanner</span></div>
+      <div class="reveal">
+      <table class="t2g">
+        <thead><tr><th>題材（熱度）</th><th>對應模板</th><th>分享點</th><th>風險</th><th>建議</th></tr></thead>
+        <tbody>
+          <tr><td>Cyber Monday 今天（11/30）——今日限時</td><td><span class="tmpl">Cyber Monday 今天就發</span></td><td>「Valheim 今日 Steam +32.1%，Cyber Monday 當天生存遊戲末峰。今年最後一個集中購買觸發點——你的遊戲備戰了嗎？今天就發。」</td><td class="rk-low">低 · 不用品牌素材</td><td>★ 今日首選，中午前發效果最好</td></tr>
+          <tr><td>Ubisoft AI 強制令（業界 AI 義務化）</td><td><span class="tmpl">「AI 優先」壓力格局論述</span></td><td>「Ubisoft 下令：每個提案必須說明為何不用 AI。最大發行商不再問是否要用——他們在要求員工解釋為何不用。已是 AI 原生工作流的工作室，不需要面對這個命令。」</td><td class="rk-low">低</td><td>CJ 首選，今日話題時機最高，本週任何時間均可</td></tr>
+          <tr><td>Nvidia CEO 復歸（AI 治理不穩定）</td><td><span class="tmpl">「AI 底層穩定性 &gt; 單一廠商」策略建議</span></td><td>「Nvidia CEO 辭職又復職。當 AI 運算業的治理出現震盪，依賴單一供應商的工作室最脆弱。多工具可互換的工作流，不是奢侈，是保險。」</td><td class="rk-low">低</td><td>CJ 次選，開發者社群高共鳴，本週任何時間均可</td></tr>
+          <tr><td>Silksong 本週五擴充細節（倒數 4 天）</td><td><span class="tmpl">「宣告式預熱」IP 回歸策略</span></td><td>「Silksong 今日 Steam +25，本週五擴充細節直播。宣告『什麼時候有消息』比『今天揭曉』更能建立持續熱度曲線。你的 IP 有沒有一個宣告好的『本週五』？」</td><td class="rk-low">低 · 不引用品牌素材</td><td>X 貼文首選，本週五前持續有效</td></tr>
+          <tr><td>AI 殺死程式比賽（開發者社群迷因）</td><td><span class="tmpl">「AI 是工具不是創作者」立場</span></td><td>「復古遊戲比賽主辦方：『我根本不想給大型語言模型的輸出頒獎。』AI vs 人類創意的邊界戰，現在在競賽規則層面打響。你的作品站在哪一側？」</td><td class="rk-low">低</td><td>X 貼文投票型，高互動，今日或明日發</td></tr>
+          <tr><td>GTA 6 FOMO → RDR2 歷史新高（IP 家族效應）</td><td><span class="tmpl">IP 家族激活 / 跨作品效應</span></td><td>「GTA 6 發行一週，同系列 RDR2 Steam 同時在線創歷史新高。這就是 IP 家族的長期資產——每次新作發行，整個家族都被激活。你在建立一個家族，還是一個孤品？」</td><td class="rk-low">低 · 不引用品牌素材</td><td>CJ 或 X 均適合，本週任何時間</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- 09 CJ LinkedIn 題材 -->
+    <section id="cj">
+      <div class="sec-head s-ai reveal"><span class="accent"></span><span class="no disp">09</span><h2><span>CJ｜2B LinkedIn 題材</span></h2><span class="en">For CJ</span></div>
+      <div class="reveal">
+      <table class="t2g">
+        <thead><tr><th>切角（產業 / 策略）</th><th>重點事實</th><th>建議鉤子</th><th>來源</th></tr></thead>
+        <tbody>
+          <tr><td>Ubisoft 全員強制 AI——每個提案必須說明「為何不用 AI」，同週認虧裁員加拿大 166 人</td><td>Eurogamer + GamesIndustry.biz（2026-11-26）：Ubisoft goes all-in on company-wide generative AI，staff must justify not using it。Game Developer：Ubisoft misses forecast and bets big on AI。GamesIndustry.biz：Ubisoft lays off 166 in Canada。</td><td>"Ubisoft just made generative AI mandatory company-wide. Every pitch now requires an explanation for NOT using AI. This is happening while they're missing forecasts and laying off 166 people in Canada. The industry's largest publishers aren't asking if AI fits their workflow — they're requiring teams to justify any deviation. Studios that built AI-native processes from the start aren't facing this mandate. They already live there."</td><td><a href="https://www.eurogamer.net/ubisoft-reportedly-goes-all-in-on-company-wide-generative-ai-use-and-if-developers-dont-want-to-use-it-they-have-to-explain-why-in-detail" target="_blank">↗</a></td></tr>
+          <tr><td>Nvidia CEO Jensen Huang 復歸——辭職數週後 Board 重啟，AI 時代最大半導體公司的治理重組</td><td>Game Developer（2026-11-30 今日）：「Nvidia reinstates Jensen Huang as CEO weeks after his resignation」。背景：Huang 因調查於數週前辭職（PC Gamer 2026-11-09）。Nvidia 是 AI GPU 最大供應商，遊戲 AI 工具鏈大量依賴其硬體。</td><td>"Nvidia just reinstated Jensen Huang as CEO — weeks after his resignation. The company that powers most of the AI industry's compute infrastructure had its top leadership in flux, then reversed. This isn't just a corporate story — it's a signal about how fragile the governance layer is beneath the AI boom. For game developers: the tools you rely on have human dependencies. The studios with diversified AI workflows aren't betting on a single person or a single company."</td><td><a href="https://www.gamedeveloper.com/business/nvidia-reinstates-jensen-huang-as-ceo" target="_blank">↗</a></td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:12px;font-size:13px;color:var(--ink-soft);background:var(--paper2);border:2px solid var(--ink);border-radius:6px;padding:12px 16px">
+        📄 頭版 🎯 CJ Top 2（Ubisoft AI 強制令、Nvidia CEO 復歸）已附完整 EN hook + 中譯，可直接交 CJ 每日包。Ubisoft 切角為「AI 優先壓力 / 已是 AI 原生工作流的工作室不需面對這個命令」，Nvidia 切角為「AI 底層治理脆弱性 / 多工具可互換工作流的重要性」。兩個角度均拉回 GameGen 換皮工作流的核心競爭力。對外用字已過濾所有賭場語言。所有來源均為摘要層，建議發文前 CJ 自行確認原文細節。
+      </div>
+      </div>
+    </section>
+
+    <!-- 10 建議動作 -->
+    <section id="ac">
+      <div class="sec-head s-ac reveal"><span class="accent"></span><span class="no disp">10</span><h2><span>今日建議動作</span></h2><span class="en">Action</span></div>
+      <div class="actions">
+        <div class="act a-post reveal"><div class="ic"><span>📣</span></div><h4>可發 X 的題目</h4><ul>
+          <li>★ Cyber Monday 今天（今日限時）：「Valheim Steam +32.1%，Cyber Monday 假日末生存遊戲衝刺。今年最後一個集中購買觸發點——你的遊戲備戰了嗎？中午前發效果最好。」</li>
+          <li>AI 比賽梗：「復古遊戲比賽主辦方：『我根本不想給大型語言模型的輸出頒獎。』AI 創意邊界戰開打。你覺得 AI 生成的遊戲應不應該參加創意競賽？」（投票型，高互動）</li>
+          <li>Silksong 倒數：「Silksong 擴充 Sea of Sorrow 本週五，今日 Steam +25（#99→#74）。宣告式預熱讓玩家自己移動排行榜——最長等待的 IP 不需要廣告。」</li>
+          <li>Team Ninja 立場：「Team Ninja 說出來了：『我們用 AI 做 QA，但讓遊戲好玩這件事必須由人類決定。』這句話就是業界最清晰的 AI 使用邊界聲明。」</li>
+        </ul></div>
+        <div class="act a-demo reveal"><div class="ic"><span>🕹️</span></div><h4>可做成 demo</h4><ul>
+          <li>★ Cyber Monday 今天——「今年最後一個集中購買觸發點，你的遊戲裡有沒有一個值得今天買的理由？」（今日限時，現在就發）</li>
+          <li>「12 月間歇期啟動」預告——今天（Cyber Monday 11/30）後，立刻切換到 12/1–12/16 內容窗口。規劃 Silksong 擴充反應、Subnautica 2 更新、Warframe Tau、TGA 預熱系列。</li>
+          <li>Silksong 倒數情感共鳴——「沉寂多年的最強獨立遊戲終於有消息了，本週五就是了。如果你也在等一個 IP 回來……」（情感共鳴型，不引用品牌素材）</li>
+        </ul></div>
+        <div class="act a-watch reveal"><div class="ic"><span>👁️</span></div><h4>可追蹤的訊號</h4><ul>
+          <li>Hollow Knight: Silksong 擴充「Sea of Sorrow」本週五——展示的具體內容和 Team Cherry 溝通策略，是獨立遊戲「復活 IP」的最佳範本研究機會。</li>
+          <li>Subnautica 2 下週更新——機甲裝 + 新 Leviathan 區域，觀察玩家反應對「沉浸式恐怖驚喜」機制的接受度。</li>
+          <li>Ubisoft AI 強制令後續——其他大型發行商是否跟進類似政策，這將是 2027 業界 AI 標準化的重要先例。</li>
+          <li>Cyber Monday Steam 數字——今日下午觀察 Valheim / BG3 / Cyberpunk 2077 是否持續漲勢，確認 Cyber Monday 效應強度。</li>
+        </ul></div>
+        <div class="act a-avoid reveal"><div class="ic"><span>⚠️</span></div><h4>需要避開的風險</h4><ul>
+          <li>Ubisoft AI 強制令：只從「AI 工作流透明度 / 壓力格局」切角，不評論 Ubisoft 裁員決策對員工的影響，避免成為 Ubisoft 員工事件的立場代言。</li>
+          <li>AI 比賽梗：投票問答可以引發高互動，但要避免把立場寫得太強烈——「贊成 / 反對 AI 參賽」是有爭議的，建議用「你怎麼看」問法，不用「你認為 AI 應該被禁」。</li>
+          <li>Silksong：不使用 Team Cherry / Silksong 任何截圖、品牌素材或角色形象，只借「IP 回歸策略」論述。</li>
+          <li>Nvidia CEO 議題：來源為摘要層，建議對外保留「Game Developer 報導指出」語氣，不直接確認為 Nvidia 官方聲明。同時 Jensen Huang 緋聞背景是敏感議題，不在貼文中提及具體個人事件，只從「治理不穩定 / 底層工具鏈風險」切角。</li>
+          <li>所有來源均為摘要層——對外保留「報導指出 / 確認」語氣，不寫成不加來源的事實陳述。</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <div class="evlog reveal">
+      <h4>📑 彈藥 Evidence Log（頭版逐條驗證）</h4>
+      <table>
+        <tr><td>Ubisoft 全員強制生成式 AI</td><td><a href="https://www.eurogamer.net/ubisoft-reportedly-goes-all-in-on-company-wide-generative-ai-use-and-if-developers-dont-want-to-use-it-they-have-to-explain-why-in-detail" target="_blank">Eurogamer</a> + <a href="https://www.gamesindustry.biz/ubisoft-staff-must-justify-not-using-generative-ai-in-pitches-report-claims" target="_blank">GamesIndustry.biz</a>　驗：兩源均確認「staff must justify not using AI」。Game Developer 確認 Ubisoft AI 戰略押注。<span class="pp">partial</span>（摘要層）　pub 2026-11-26</td></tr>
+        <tr><td>Ubisoft 裁員加拿大 166 人</td><td><a href="https://www.gamedeveloper.com/business/ubiosft-lays-off-166-in-canada" target="_blank">Game Developer</a>　驗：標題確認「lays off 166 in Canada across Montréal and Quebec City」。<span class="pp">partial</span>（摘要層）　pub 2026-11-30</td></tr>
+        <tr><td>Nvidia 重新任命 Jensen Huang 為 CEO</td><td><a href="https://www.gamedeveloper.com/business/nvidia-reinstates-jensen-huang-as-ceo" target="_blank">Game Developer</a>　驗：標題確認「reinstates Jensen Huang as CEO weeks after his resignation」。<span class="pp">partial</span>（摘要層）　pub 2026-11-30</td></tr>
+        <tr><td>AI 殺死另一個程式比賽</td><td><a href="https://www.pcgamer.com/software/ai/ai-kills-another-coding-competition-i-was-not-at-all-interested-in-giving-awards-to-the-output-of-large-language-models/" target="_blank">PC Gamer</a>　驗：標題確認「AI kills another coding competition」+引用「not interested in giving awards to the output of LLMs」。<span class="pp">partial</span>（摘要層）　pub 2026-11-25</td></tr>
+        <tr><td>Team Ninja AI QA 聲明</td><td><a href="https://www.pcgamer.com/gaming-industry/game-development/team-ninja-producer-says-the-nioh-studio-uses-ai-to-streamline-certain-workflows-but-insists-deciding-how-to-craft-the-game-and-what-makes-it-enjoyable-must-be-done-by-humans/" target="_blank">PC Gamer</a> + <a href="https://kotaku.com/team-ninja-ai-qa-difficulty-nioh-wo-long-koei-temco-capcom-2001000539" target="_blank">Kotaku</a>　驗：兩源均確認「AI for QA」+「creative decisions must be done by humans」。<span class="pp">partial</span>（摘要層）　pub 2026-11-28</td></tr>
+        <tr><td>Valheim +32.1%（27,813→36,738）</td><td>heat_latest.json steam_velocity（2026-11-30T07:30）　驗：Valheim today 36,738 / yesterday 27,813 / pct +32.1，直接 JSON 確認。<span class="ok">✓</span>（JSON 直接確認）　pub 2026-11-30</td></tr>
+        <tr><td>Silksong 排名 +25（#99→#74）</td><td>heat_latest.json steam_movers.rank_jumps（2026-11-30T07:30）　驗：appid 1030300 (Hollow Knight: Silksong), rank 74, prev_rank 99, jump 25，直接 JSON 確認。<span class="ok">✓</span>（JSON 直接確認）　pub 2026-11-30</td></tr>
+        <tr><td>GTA 6 FOMO → RDR2 Steam 歷史新高</td><td><a href="https://www.pcgamer.com/games/grand-theft-auto/gta-6-fomo-has-given-red-dead-redemption-2-its-highest-steam-concurrent-player-count-ever/" target="_blank">PC Gamer</a>　驗：標題確認「GTA 6 FOMO has given Red Dead Redemption 2 its highest Steam concurrent player count ever」。<span class="pp">partial</span>（摘要層）　pub 2026-11-30</td></tr>
+        <tr><td>Silksong 擴充「Sea of Sorrow」本週五</td><td><a href="https://www.gamespot.com/articles/hollow-knight-silksongs-first-expansion-details-coming-friday-heres-how-to-watch/" target="_blank">GameSpot</a>　驗：標題確認「First Expansion Details Coming Friday」。<span class="pp">partial</span>（摘要層）　pub 2026-11-29</td></tr>
+        <tr><td>Subnautica 2 下週重大更新</td><td><a href="https://www.rockpapershotgun.com/subnautica-2-will-be-getting-its-first-big-update-next-week-introducing-a-leviathan-thats-too-big-for-comfort-an-amphibious-mech-suit-and-more" target="_blank">RPS</a>　驗：標題確認「first big update next week」+ Leviathan + 機甲裝。<span class="pp">partial</span>（摘要層）　pub 2026-11-29</td></tr>
+      </table>
+    </div>
+  </main>
+
+  <footer>
+    <div class="fmk"></div>
+    <div class="legend"><b>方法</b>　頭版彈藥逐條驗原文日期＋主張比對（見 Evidence Log）· CJ Top 2 / X Top 3 摘要層 · Steam＝官方 API 11/30 07:30 最新可用（今日）· Roblox / Twitch / Threads 今日無瀏覽器，均標記資料不足 · 新鮮度由日期機械判定（≤48h 🆕 / ≤14 天 🔄 / &gt;14 天 ♨️）· Ubisoft AI 強制令 / Team Ninja AI 聲明為摘要層確認</div>
+    <div class="colophon">GameGen 遊戲時事日報 · 彈藥工廠版 · Steam 數字 11/30 07:30 最新可用 + 多源新聞 · 2026/11/30 · 對外發布前一律過濾賭場語言 + 真人 / IP 風險</div>
+  </footer>
+
+<script>
+  document.querySelectorAll('.bar').forEach(function(b){var v=+b.dataset.v||0;b.querySelectorAll('i').forEach(function(d,i){if(i<v)d.classList.add('on');});});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>
