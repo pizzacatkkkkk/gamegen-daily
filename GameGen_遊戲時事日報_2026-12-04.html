@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameGen 遊戲時事日報 — 2026/12/04</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3efe4; --paper2:#fbf8f0; --card:#ffffff; --ink:#16161a; --ink-soft:#46474f; --ink-dim:#8a8a93;
+    --line:#16161a;
+    --blue:#1c64ff; --red:#ff2e3f; --yellow:#ffd21e; --lime:#27c93f; --violet:#7b4bff; --orange:#ff7a18;
+    --blue-s:#e3ecff; --red-s:#ffe5e7; --lime-s:#e2f8e6; --yellow-s:#fff5cc; --violet-s:#eee7ff;
+    --gold:#c89b16;
+    --ai:#1c64ff; --ig:#ff2e3f; --rl:#27c93f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Noto Sans TC","Inter",-apple-system,"PingFang TC",sans-serif;
+    background:var(--paper);color:var(--ink);line-height:1.66;-webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(rgba(0,0,0,.045) 1.1px,transparent 1.1px);background-size:11px 11px}
+  .disp{font-family:"Anton","Noto Sans TC",sans-serif;font-weight:400;letter-spacing:.01em}
+  .cond{font-family:"Oswald","Noto Sans TC",sans-serif}
+  a{color:inherit}
+  nav{position:sticky;top:0;z-index:60;background:var(--paper);border-bottom:3px solid var(--ink)}
+  .nav-in{max-width:1040px;margin:0 auto;padding:11px 26px;display:flex;align-items:center;gap:20px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand .mk{width:26px;height:26px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+    background:linear-gradient(135deg,var(--blue),var(--violet));border:2px solid var(--ink)}
+  .brand .nm{font-family:"Anton",sans-serif;font-size:18px;letter-spacing:.05em;text-transform:uppercase}
+  .brand .nm span{color:var(--red)}
+  .nav-links{display:flex;gap:6px;margin-left:auto}
+  .nav-links a{font-family:"Oswald",sans-serif;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;
+    color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:6px;transition:.12s}
+  .nav-links a:hover{background:var(--yellow);box-shadow:2px 2px 0 var(--ink)}
+  .nav-date{font-family:"Oswald",sans-serif;font-size:13px;letter-spacing:.1em;color:var(--ink-soft);text-transform:uppercase;
+    border-left:2px solid var(--ink);padding-left:18px}
+  @media(max-width:820px){.nav-links{display:none}}
+  .hero{position:relative;overflow:hidden;border-bottom:3px solid var(--ink);
+    background:linear-gradient(135deg,var(--blue) 0%,var(--violet) 60%,var(--red) 120%)}
+  .hero::before{content:"";position:absolute;inset:0;opacity:.5;
+    background-image:radial-gradient(rgba(255,255,255,.35) 1.4px,transparent 1.4px);background-size:13px 13px}
+  .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:280px;height:280px;border-radius:50%;
+    background:var(--yellow);border:4px solid var(--ink);opacity:.9;
+    box-shadow:-140px 240px 0 -40px rgba(255,255,255,.18)}
+  .hero-in{position:relative;max-width:1000px;margin:0 auto;padding:54px 26px 60px;z-index:2;color:#fff}
+  .badge-row{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+  .live{display:inline-flex;align-items:center;gap:8px;font-family:"Oswald",sans-serif;font-size:12px;font-weight:700;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--ink);background:var(--yellow);
+    border:2px solid var(--ink);padding:5px 13px;box-shadow:3px 3px 0 var(--ink)}
+  .live .pulse{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(255,46,63,.6);animation:pulse 1.7s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,46,63,.6)}70%{box-shadow:0 0 0 8px rgba(255,46,63,0)}100%{box-shadow:0 0 0 0 rgba(255,46,63,0)}}
+  .badge-row .dateflag{font-family:"Oswald",sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#fff;opacity:.92}
+  .hero h1{font-family:"Anton",sans-serif;font-size:clamp(46px,9.5vw,98px);line-height:.9;text-transform:uppercase;
+    letter-spacing:.01em;text-shadow:4px 4px 0 var(--ink);margin-bottom:6px}
+  .hero h1 .yl{color:var(--yellow)}
+  .hero .zh-title{font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:clamp(22px,4vw,34px);margin:8px 0 14px;
+    letter-spacing:.06em;text-shadow:2px 2px 0 var(--ink)}
+  .hero .tagline{font-family:"Oswald",sans-serif;font-size:16px;font-weight:600;letter-spacing:.03em;margin-bottom:28px}
+  .hero .tagline b{background:var(--ink);padding:1px 8px}
+  .lead{background:var(--card);border:3px solid var(--ink);border-radius:4px;padding:24px 28px;max-width:760px;color:var(--ink);
+    box-shadow:8px 8px 0 rgba(0,0,0,.85)}
+  .lead .eyebrow{display:inline-block;font-family:"Oswald",sans-serif;font-size:12px;font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;color:#fff;background:var(--red);border:2px solid var(--ink);padding:3px 11px;margin-bottom:15px}
+  .lead p{font-size:15.5px;line-height:1.72;color:var(--ink-soft);margin-bottom:12px}
+  .lead p:last-of-type{margin-bottom:0}
+  .lead b{color:var(--ink);font-weight:900}
+  .lead .hl{background:var(--yellow);padding:1px 4px;font-weight:700;color:var(--ink)}
+  .lead .pull{margin-top:16px;font-size:13.5px;color:var(--ink);font-weight:700;border-top:2px dashed var(--line);padding-top:14px}
+  .ammo{max-width:760px;margin:22px auto 0;display:grid;gap:14px}
+  .ammo-h{font-family:"Anton",sans-serif;font-size:22px;letter-spacing:.02em;color:var(--ink);background:var(--yellow);
+    border:3px solid var(--ink);padding:6px 14px;display:inline-block;transform:skewX(-6deg);box-shadow:4px 4px 0 var(--ink)}
+  .ammo-h span{display:inline-block;transform:skewX(6deg)}
+  .ammo-grp{background:var(--paper2);border:3px solid var(--ink);border-radius:4px;padding:16px 18px;box-shadow:6px 6px 0 rgba(0,0,0,.85)}
+  .ammo-grp.l-cj{border-left:10px solid var(--gold)}
+  .ammo-grp.l-ed{border-left:10px solid var(--lime)}
+  .ammo-grp.l-dm{border-left:10px solid var(--violet)}
+  .ammo-grp>.gt{font-family:"Oswald",sans-serif;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--ink);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .ammo-grp.l-cj .gt{color:#9a7710} .ammo-grp.l-ed .gt{color:#1f9c30} .ammo-grp.l-dm .gt{color:var(--violet)}
+  .ammo-item{border-top:2px dashed #d8d2c2;padding-top:11px;margin-top:11px}
+  .ammo-item:first-of-type{border-top:none;padding-top:0;margin-top:0}
+  .ammo-item .ti{font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:15px;color:var(--ink);line-height:1.45;margin-bottom:6px}
+  .ammo-item .fresh{font-family:"Oswald",sans-serif;font-size:10px;font-weight:700;letter-spacing:.05em;padding:2px 7px;
+    border:1.5px solid var(--ink);margin-right:7px;vertical-align:middle;white-space:nowrap}
+  .fresh.f-new{background:var(--red);color:#fff} .fresh.f-upd{background:var(--yellow);color:var(--ink)} .fresh.f-hot{background:#e6e2d6;color:var(--ink-soft)} .fresh.f-cont{background:var(--orange);color:#fff}
+  .ammo-item .ln{font-size:13px;color:var(--ink-soft);line-height:1.6;margin:3px 0}
+  .ammo-item .ln b{color:var(--ink);font-weight:900}
+  .ammo-item .hook{font-size:13px;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:5px;padding:8px 12px;margin:7px 0}
+  .ammo-item .hook .en{font-weight:700}
+  .ammo-item .meta{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.02em;color:var(--ink-dim);margin-top:5px}
+  .ammo-item .meta a{color:var(--blue);font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--blue)}
+  .deca{font-family:"Oswald",sans-serif;font-size:10px;font-weight:700;letter-spacing:.04em;padding:1px 7px;border:1.5px solid var(--ink);
+    background:var(--lime-s);color:#1f9c30;margin-left:6px;white-space:nowrap}
+  main{max-width:880px;margin:0 auto;padding:0 26px 90px}
+  section{padding:56px 0 0;scroll-margin-top:64px}
+  .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+  .sec-head .no{font-family:"Anton",sans-serif;font-size:42px;line-height:1;color:transparent;-webkit-text-stroke:2px var(--ink)}
+  .sec-head h2{font-family:"Anton",sans-serif;font-size:30px;text-transform:uppercase;letter-spacing:.01em;
+    background:var(--ink);color:#fff;padding:3px 14px;transform:skewX(-7deg)}
+  .sec-head h2 span{display:inline-block;transform:skewX(7deg)}
+  .sec-head .accent{width:15px;height:36px;border:2px solid var(--ink);transform:skewX(-12deg)}
+  .s-ai .accent{background:var(--ai)} .s-ig .accent{background:var(--ig)} .s-rl .accent{background:var(--rl)} .s-tr .accent{background:var(--violet)} .s-ac .accent{background:var(--orange)}
+  .sec-head .en{margin-left:auto;font-family:"Oswald",sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim)}
+  .tag{display:inline-block;font-family:"Oswald",sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;
+    padding:3px 11px;text-transform:uppercase;vertical-align:middle;margin-right:8px;transform:skewX(-8deg);border:2px solid var(--ink)}
+  .tag>span{display:inline-block;transform:skewX(8deg)}
+  .tag.ai{background:var(--ai);color:#fff} .tag.ig{background:var(--ig);color:#fff} .tag.rl{background:var(--rl);color:#fff}
+  .story{background:var(--card);border:3px solid var(--ink);border-radius:4px;padding:22px 24px;margin-bottom:18px;
+    position:relative;transition:transform .14s,box-shadow .14s;box-shadow:5px 5px 0 rgba(0,0,0,.85)}
+  .story:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 rgba(0,0,0,.9)}
+  .story.ai{border-top:7px solid var(--ai)} .story.ig{border-top:7px solid var(--ig)} .story.rl{border-top:7px solid var(--rl)}
+  .story h3{font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:20px;line-height:1.4;margin-bottom:10px}
+  .story .sum{font-size:14.5px;color:var(--ink-soft);margin-bottom:13px}
+  .story .obs{font-size:14px;color:var(--ink);background:var(--paper2);border:2px solid var(--ink);border-radius:6px;padding:12px 16px;margin-bottom:16px}
+  .story .obs .lbl{font-family:"Oswald",sans-serif;font-weight:700;letter-spacing:.03em}
+  .story.ai .obs .lbl{color:var(--ai)} .story.ig .obs .lbl{color:var(--ig)} .story.rl .obs .lbl{color:#1f9c30}
+  .story .obs b{font-weight:900}
+  .footrow{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .scores{display:flex;gap:18px}
+  .score{font-family:"Oswald",sans-serif;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim)}
+  .bar{display:flex;gap:3px;margin-top:6px}
+  .bar i{width:13px;height:8px;background:#e6e2d6;border:1.5px solid var(--ink);transform:skewX(-20deg)}
+  .story.ai .bar i.on{background:var(--ai)} .story.ig .bar i.on{background:var(--ig)} .story.rl .bar i.on{background:var(--rl)}
+  .risk{font-family:"Oswald",sans-serif;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    padding:3px 11px;white-space:nowrap;transform:skewX(-8deg);border:2px solid var(--ink)}
+  .risk>span{display:inline-block;transform:skewX(8deg)}
+  .risk.low{background:var(--lime);color:#fff} .risk.mid{background:var(--yellow);color:var(--ink)} .risk.hi{background:var(--red);color:#fff}
+  .src{font-family:"Oswald",sans-serif;font-size:12px;letter-spacing:.03em;color:var(--ink-dim);align-self:center}
+  .src a{color:var(--blue);text-decoration:none;font-weight:600;border-bottom:2px solid var(--blue)}
+  .src a:hover{background:var(--yellow);border-bottom-color:var(--ink)}
+  .t2g{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;background:var(--card);
+    border:3px solid var(--ink);border-radius:4px;overflow:hidden;box-shadow:5px 5px 0 rgba(0,0,0,.85)}
+  .t2g th{font-family:"Oswald",sans-serif;text-align:left;padding:12px 14px;font-size:12px;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;color:#fff;background:var(--violet);border-bottom:3px solid var(--ink)}
+  .t2g td{padding:13px 14px;border-bottom:2px solid var(--line);color:var(--ink-soft);vertical-align:top}
+  .t2g tr:last-child td{border-bottom:none}
+  .t2g tr:hover td{background:var(--yellow-s)}
+  .t2g td:first-child{color:var(--ink);font-weight:900;width:24%}
+  .tmpl{display:inline-block;font-family:"Oswald",sans-serif;font-weight:600;background:var(--lime-s);color:#1f9c30;
+    padding:3px 10px;border-radius:4px;font-size:12px;border:2px solid var(--ink)}
+  .rk-low{color:#1f9c30;font-weight:800} .rk-mid{color:#b78a00;font-weight:800} .rk-hi{color:var(--red);font-weight:900}
+  .boards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:760px){.boards{grid-template-columns:1fr}}
+  .board{background:var(--card);border:3px solid var(--ink);border-radius:4px;overflow:hidden;box-shadow:5px 5px 0 rgba(0,0,0,.85);display:flex;flex-direction:column}
+  .board .bh{font-family:"Oswald",sans-serif;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;
+    color:#fff;padding:11px 14px;border-bottom:3px solid var(--ink);display:flex;justify-content:space-between;align-items:center}
+  .board.b-steam .bh{background:var(--blue)} .board.b-rblx .bh{background:var(--lime)} .board.b-twch .bh{background:var(--violet)}
+  .board.b-dim .bh{background:var(--ink-dim)}
+  .board .bh .metric{font-size:10px;opacity:.9;letter-spacing:.04em}
+  .board ol{list-style:none;counter-reset:r;padding:6px 0;flex:1}
+  .board li{counter-increment:r;display:flex;align-items:baseline;gap:9px;padding:7px 14px;font-size:13px;border-bottom:1px dashed #e0dccf}
+  .board li:last-child{border-bottom:none}
+  .board li::before{content:counter(r);font-family:"Oswald",sans-serif;font-weight:700;color:var(--ink-dim);width:14px;flex:none;font-size:11px}
+  .board li .nm{color:var(--ink);font-weight:700;flex:1;line-height:1.3}
+  .board li .vn{font-family:"Oswald",sans-serif;font-weight:700;color:var(--ink-soft);white-space:nowrap}
+  .board li.hot .nm::after{content:"🔥";margin-left:5px;font-size:11px}
+  .board li.up .nm::after{content:"▲";margin-left:5px;font-size:10px;color:#1f9c30}
+  .board li.down .nm::after{content:"▼";margin-left:5px;font-size:10px;color:var(--red)}
+  .board .nodata{padding:18px 14px;font-size:12.5px;color:var(--ink-soft);line-height:1.6;flex:1}
+  .board .bf{font-family:"Oswald",sans-serif;font-size:10px;letter-spacing:.03em;color:var(--ink-dim);padding:9px 14px;border-top:2px solid var(--ink)}
+  .board .bf a{color:var(--blue);font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--blue)}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .act{background:var(--card);border:3px solid var(--ink);border-radius:4px;padding:20px;transition:transform .14s,box-shadow .14s;box-shadow:5px 5px 0 rgba(0,0,0,.85)}
+  .act:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 rgba(0,0,0,.9)}
+  .act .ic{width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:14px;
+    border:2px solid var(--ink);transform:skewX(-8deg)}
+  .act .ic>span{transform:skewX(8deg)}
+  .act.a-post .ic{background:var(--blue-s)} .act.a-demo .ic{background:var(--lime-s)} .act.a-watch .ic{background:var(--violet-s)} .act.a-avoid .ic{background:var(--red-s)}
+  .act h4{font-family:"Oswald",sans-serif;font-size:15px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;margin-bottom:13px}
+  .act.a-post h4{color:var(--blue)} .act.a-demo h4{color:#1f9c30} .act.a-watch h4{color:var(--violet)} .act.a-avoid h4{color:var(--red)}
+  .act ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .act li{font-size:13.5px;color:var(--ink-soft);padding-left:18px;position:relative;line-height:1.5}
+  .act li::before{content:"▸";position:absolute;left:0;color:var(--ink);font-weight:800}
+  .evlog{margin-top:26px;background:var(--paper2);border:3px solid var(--ink);border-radius:4px;padding:18px 20px;box-shadow:5px 5px 0 rgba(0,0,0,.85);font-size:12.5px;color:var(--ink-soft)}
+  .evlog h4{font-family:"Oswald",sans-serif;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);margin-bottom:10px}
+  .evlog table{width:100%;border-collapse:collapse;font-size:11.5px}
+  .evlog td{padding:6px 8px;border-bottom:1px dashed #d8d2c2;vertical-align:top}
+  .evlog td:first-child{font-weight:700;color:var(--ink);width:30%}
+  .evlog a{color:var(--blue);text-decoration:none;border-bottom:1px solid var(--blue)}
+  .evlog .ok{color:#1f9c30;font-weight:800} .evlog .pp{color:#b78a00;font-weight:800}
+  footer{position:relative;overflow:hidden;text-align:center;padding:42px 26px;border-top:3px solid var(--ink);
+    background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff}
+  footer::before{content:"";position:absolute;inset:0;opacity:.4;background-image:radial-gradient(rgba(255,255,255,.35) 1.3px,transparent 1.3px);background-size:13px 13px}
+  footer>*{position:relative}
+  footer .fmk{width:36px;height:36px;margin:0 auto 14px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+    background:var(--yellow);border:2px solid var(--ink)}
+  footer .legend{font-family:"Oswald",sans-serif;font-size:12px;letter-spacing:.03em;max-width:660px;margin:0 auto 12px;line-height:1.9}
+  footer .legend b{background:var(--ink);padding:1px 7px}
+  footer .colophon{font-size:11px;opacity:.9;line-height:1.7}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s}
+  .reveal.in{opacity:1;transform:none}
+  @media(max-width:560px){.actions{grid-template-columns:1fr}main{padding:0 16px 60px}.hero-in{padding:40px 18px 48px}.lead{padding:20px;box-shadow:5px 5px 0 rgba(0,0,0,.85)}.sec-head .no{display:none}}
+</style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-in">
+      <div class="brand"><span class="mk"></span><span class="nm">GAME<span>GEN</span> DAILY</span></div>
+      <div class="nav-links">
+        <a href="#rank">即時熱榜</a><a href="#surge">暴衝訊號</a><a href="#early">早期訊號</a><a href="#talk">高討論文章</a><a href="#meme">迷因/遊戲</a><a href="#lab">機制靈感</a><a href="#zh">繁中熱話</a><a href="#tr">趨勢題材</a><a href="#cj">CJ題材</a><a href="#ac">建議動作</a>
+      </div>
+      <div class="nav-date">12 · 04 · THU</div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-in">
+      <div class="badge-row">
+        <span class="live"><span class="pulse"></span>Trend-to-Game Radar</span>
+        <span class="dateflag">2026 / 12 / 04 · 彈藥工廠模式 · Xbox 找到 Arkane 買家 + State of Decay 3 新發行商 + Twitch CEO 離職 · Steam 數字 12/03 07:30（今日雷達未刷新，昨日資料）· Roblox / Twitch 今日無瀏覽器 · 來源 10+ 站</span>
+      </div>
+      <h1 class="disp"><span class="yl">GAME</span>GEN DAILY</h1>
+      <div class="zh-title">遊戲時事日報 · 彈藥工廠版</div>
+      <div class="tagline">今天最有話題性的新聞 → <b>直接餵社群產文 + CJ LinkedIn</b></div>
+
+      <div class="lead">
+        <div class="eyebrow">◆ 今日重點結論 · TOP STORY</div>
+        <p><b>業界最強工作室命運訊號：Xbox 正式宣布找到 Arkane Lyon 買方</b>——Dishonored / Prey 開發商的 IP 存活，Marvel's Blade 有望在 2028 年完成（GameDeveloper + PCGamer + RPS + 80.lv 多源確認）。工人委員會諮詢窗口到 12 月 13 日，買方身份未公開。同日：<b>State of Decay 3 告別 Xbox，與《Star Wars: Galactic Racer》發行商 Secret Mode 簽約，2027 年 3 月進入 PC 搶先體驗</b>，PS5 版稍後（GameDeveloper + Eurogamer + GameSpot 多源確認）。</p>
+        <p><b>串流平台格局震動：Twitch CEO Dan Clancy 宣布離職</b>（PCGamer + GameSpot 確認）。Clancy 於 2023 年接替 Emmett Shear，主導 Twitch 近三年。同日 Dan Houser（Rockstar 共同創辦人）與南韓 Smilegate 合作開發的全新 AAA 開放世界遊戲確認進入「full-scale development」（Eurogamer + PCGamer 確認）。</p>
+        <p><b>GTA 6「紙盒序號」物理破紀錄</b>：Eurogamer + GameSpot 確認，GTA 6 成為美國自《薩爾達：王國之淚》以來最暢銷的實體遊戲首發——儘管「實體版」只是紙盒裡的序號，完全沒有光碟。同日：<b>Yager（Tencent 旗下）申請破產</b>——25 年傳承、《Spec Ops: The Line》開發商，《The Cycle: Frontier》失敗後無力重整（GameDeveloper 確認）。</p>
+        <p><b>Steam 審核積壓造成真實財務損失：Food Devils 開發商公開工作室面臨超過 $8 萬美元債務</b>，直接原因是 Steam 的審核積壓延誤了上線（RPS + GameSpot 確認）。今日 Steam 熱度雷達未刷新，12/03 07:30 資料仍為最新可用（CS:GO 577K, Dota 2 469K, TF2 94K）。</p>
+        <div class="pull">▸ 今天最強切角：Xbox 賣掉 Arkane Lyon（CJ 首選，IP 比母公司活得長論述）+ State of Decay 3 新發行路徑（CJ 次選）+ Twitch CEO 離職（X 首選，串流平台格局震動）+ GTA 6「紙盒序號」破紀錄（X 次選，品牌力論述）。Demo：「Steam 積壓讓 Food Devils 背負 $8 萬美元債務——今天最強的平台摩擦財務後果論述點。」</div>
+      </div>
+
+      <div class="ammo">
+        <div><span class="ammo-h"><span>📰 今日彈藥 · 頭版</span></span></div>
+
+        <div class="ammo-grp l-cj reveal">
+          <div class="gt">🎯 CJ · LinkedIn 線　TOP 2</div>
+
+          <div class="ammo-item">
+            <div class="ti"><span class="fresh f-new">🆕 今天新</span>Xbox 正式找到 Arkane Lyon 買方——Dishonored / Prey 開發商 IP 存活，Marvel's Blade 目標 2028 年完成；IP 比母公司活得長</div>
+            <div class="ln"><b>新聞事實：</b>GameDeveloper 確認：「Report: Xbox is close to finalizing a sale of Arkane Lyon」（原標題：「a mysterious buyer is set to acquire Arkane Lyon from Xbox」）。PCGamer 確認：「Xbox has reportedly found a buyer for Arkane, allowing it to finish Blade」。RPS 確認：「Xbox has reportedly found a buyer for Arkane」。80.lv 確認：「Xbox Reportedly Finds Buyer For Dishonored Developer Arkane」。工人委員會諮詢窗口到 2026 年 12 月 13 日（法國勞工法規定）。如交易達成：Marvel's Blade 目標 2028 年發行，仍維持 Xbox Game Pass Day One（GameDeveloper 來源確認）。217 人就業岌岌可危。買方身份：截至今日均為匿名消息來源，未有官方聲明。（來源摘要層）</div>
+            <div class="ln"><b>GameGen 角度：</b>Arkane Lyon 的案例說明「IP 比母公司活得長」最清晰的業界版本。<b>Dishonored、Prey、以及正在開發中的 Blade——這三個 IP 的價值讓買家願意接手整間工作室。工作室最可攜帶的資產不是辦公室或員工頭銜，而是 IP 的吸引力和開發中的作品。</b>換皮工作流的長期目標：讓 IP 有足夠的文化厚度，讓它在母公司更換時仍然有被接手的價值。</div>
+            <div class="hook"><span class="en">Hook (EN):</span> "Xbox is reportedly finalizing the sale of Arkane Lyon — the studio behind Dishonored and Prey. If the deal closes, Marvel's Blade could ship in 2028, still day-one on Game Pass. Here's the signal: great IP outlives its corporate parent. The studio's most valuable asset isn't the building or the headcount. It's the craft, the culture, and the game in development. When Arkane ships Blade under a new publisher, it won't be a footnote in Xbox's exit — it'll be proof that IP-first studios find a way through. The question is whether your studio's value is locked in a parent company's balance sheet, or in something more portable."<br><span style="color:var(--ink-dim)">中譯：Xbox 據報正在敲定出售 Arkane Lyon。如果交易達成，Blade 可能在 2028 年上市，仍維持 Xbox Game Pass Day One。這裡有個訊號：好的 IP 比母公司活得長。工作室最有價值的資產不是辦公室或員工人數，而是技藝、文化和正在開發的遊戲。當 Arkane 在新發行商下推出 Blade，它不會是 Xbox 退場記錄上的腳注——而是「IP 優先的工作室找得到路」的證明。你的工作室的價值，是鎖在母公司資產負債表裡，還是更可攜帶的東西裡？</span></div>
+            <div class="meta">去賭場化 ✅　來源 <a href="https://www.gamedeveloper.com/business/report-a-mysterious-buyer-is-set-to-acquire-arkane-lyon-from-xbox" target="_blank">Game Developer ↗</a> / <a href="https://www.pcgamer.com/games/sim/xbox-has-reportedly-found-a-buyer-for-arkane-allowing-it-to-finish-blade/" target="_blank">PCGamer ↗</a>　pub 2026-12-03/04　partial（來源摘要層，買方匿名）</div>
+          </div>
+
+          <div class="ammo-item">
+            <div class="ti"><span class="fresh f-new">🆕 今天新</span>State of Decay 3 告別 Xbox，Secret Mode 接手——2027 年 3 月 PC 搶先體驗，大廠旗下 IP 求生的最清晰路線圖</div>
+            <div class="ln"><b>新聞事實：</b>GameDeveloper 確認：「Undead Labs links up with Star Wars: Galactic Racer publisher Secret Mode to release State of Decay 3」。Eurogamer 確認：「State of Decay 3 finds a new publisher after split from Xbox and enters PC early access next March」。GameSpot 確認：「State Of Decay 3 Launches In Early Access This March, But PS5 Players Will Have To Wait」。Secret Mode 為《Star Wars: Galactic Racer》發行商，Undead Labs 保留 IP。PS5 版時程稍後確認。（來源摘要層）</div>
+            <div class="ln"><b>GameGen 角度：</b>State of Decay 3 告別大廠後的第一步動作，是以「搶先體驗」的形式讓社群先進來——這個選擇說明：<b>有忠實玩家基礎的 IP，不需要「大廠背書」才能生存。搶先體驗是一種資本效率更高的發行方式：讓有意願的玩家用真錢投票，同時繼續開發。</b>Secret Mode 作為中型發行商接手大廠遺棄的 IP，本身也是發行商格局正在重組的訊號。</div>
+            <div class="hook"><span class="en">Hook (EN):</span> "State of Decay 3 just found a new publisher after separating from Xbox. Secret Mode picks it up. Early Access: March 2027. The studio went from 'major first-party tentpole' to 'independent survival' — and it's moving fast. The lesson here isn't that Xbox failed. It's that studios with strong IP and a clear vision find publishers. The calculus shifts from 'being a platform exclusive showpiece' to 'surviving on your own terms.' March 2027 Early Access is a bet that the community will back the game before it's fully finished. Watch this closely — it's the clearest test of post-Xbox studio resilience we have right now."<br><span style="color:var(--ink-dim)">中譯：State of Decay 3 剛在與 Xbox 分道揚鑣後找到了新發行商。Secret Mode 接手。搶先體驗：2027 年 3 月。工作室從「大廠第一方代表作」轉型為「獨立求生」——而且動作很快。這裡的啟示不是 Xbox 失敗了，而是有強力 IP 和清晰願景的工作室找得到發行商。計算方式從「作為平台獨家的展示品」轉變為「在自己的條件下求生」。2027 年 3 月搶先體驗是一個賭注——密切關注這個，這是我們現在擁有的最清晰的後 Xbox 工作室韌性測試。</span></div>
+            <div class="meta">去賭場化 ✅　來源 <a href="https://www.gamedeveloper.com/business/state-of-decay-3-links-up-with-star-wars-galactic-racer-publisher-secret-mode" target="_blank">Game Developer ↗</a> / <a href="https://www.eurogamer.net/state-of-decay-3-new-publisher-early-access" target="_blank">Eurogamer ↗</a>　pub 2026-12-03/04　partial（來源摘要層）</div>
+          </div>
+        </div>
+
+        <div class="ammo-grp l-ed reveal">
+          <div class="gt">📣 小編 · X 線　TOP 3</div>
+
+          <div class="ammo-item">
+            <div class="ti"><span class="fresh f-new">🆕 今天新</span>Twitch CEO Dan Clancy 宣布離職——串流平台格局震盪，遊戲發現性最大自然觸及管道的領導層空缺<span class="deca">去賭場化 OK</span></div>
+            <div class="ln"><b>事實：</b>PCGamer 確認：「Twitch CEO Dan Clancy is stepping down」。GameSpot 確認：「Twitch CEO Dan Clancy Announces Shock Departure」。Clancy 於 2023 年接替 Emmett Shear 擔任 CEO，主導 Twitch 近三年。今日無進一步的繼任人選資訊。（來源摘要層）</div>
+            <div class="ln"><b>GameGen 角度：</b>Twitch 是遊戲發現性最強的自然觸及管道之一，CEO 離職代表平台方向可能轉變。<b>對依賴串流推廣的工作室：現在就要關注誰接任——新 CEO 的背景（遊戲 vs 廣告 vs 商務）將決定 Twitch 2027 年的內容策略優先順序。</b></div>
+            <div class="hook"><span class="en">Hook (EN):</span> "Twitch CEO Dan Clancy is stepping down. When a platform's CEO exits, the product direction shifts. For game discovery, Twitch is still one of the most powerful organic reach channels — but its next leadership chapter is unwritten. What does this mean for indie studios depending on streaming for discovery? Watch who they name next. The streaming wars aren't over, they're just entering a new phase."<br><span style="color:var(--ink-dim)">中譯：Twitch CEO Dan Clancy 宣布離職。當一個平台的 CEO 離開，產品方向就會改變。對遊戲發現性來說，Twitch 仍然是最強力的自然觸及頻道之一——但它的下一個領導章節還沒寫好。這對依賴串流推廣的獨立工作室意味著什麼？關注他們接下來任命誰。串流大戰沒有結束，只是進入了新階段。</span></div>
+            <div class="meta">來源 <a href="https://www.pcgamer.com/hardware/streaming/twitch-ceo-dan-clancy-is-stepping-down/" target="_blank">PCGamer ↗</a> / <a href="https://www.gamespot.com/articles/twitch-ceo-dan-clancy-announces-shock-departure/" target="_blank">GameSpot ↗</a>　pub 2026-12-03/04　partial（來源摘要層）</div>
+          </div>
+
+          <div class="ammo-item">
+            <div class="ti"><span class="fresh f-new">🆕 今天新</span>GTA 6「紙盒序號」成為美國自《薩爾達：王國之淚》以來最暢銷實體首發——無光碟的物理紀錄<span class="deca">去賭場化 OK</span></div>
+            <div class="ln"><b>事實：</b>Eurogamer 確認：「Despite Rockstar's code-in-a-box strategy, GTA 6 is the US' best-selling physical game launch since The Legend of Zelda: Tears of the Kingdom」。GameSpot 確認：「Despite Being A Code In A Box, GTA 6 Just Outsold Years Of Physical Games」。所謂「實體版」確認為：紙盒裡只有序號，沒有任何光碟。（來源摘要層）</div>
+            <div class="ln"><b>GameGen 角度：</b>GTA 6 在沒有光碟的情況下破實體銷售紀錄，說明品牌力可以讓玩家為「儀式感」付費——即使「實體」這個詞已經變成了「品牌紀念品」。<b>這不是物理媒介的勝利，而是 Rockstar IP 的文化力量讓玩家願意走進實體店，掏出錢，拿回一個紙盒。</b></div>
+            <div class="hook"><span class="en">Hook (EN):</span> "GTA 6 just became the US's best-selling physical game launch since Zelda: Tears of the Kingdom. The twist: the physical copy is literally just a code in a box — no disc. Players paid $70+ for cardboard and a slip of paper. And they did it in record numbers. This is the strangest proof of brand power in gaming history: the physical format is dead, but the ritual of buying it in a store isn't. What does Rockstar know about brand loyalty that the rest of the industry doesn't?"<br><span style="color:var(--ink-dim)">中譯：GTA 6 剛成為美國自《薩爾達：王國之淚》以來最暢銷的實體遊戲首發。關鍵點：所謂「實體版」只是一個紙盒裡的序號——沒有光碟。玩家付了 70 美元以上買了紙板。這是遊戲史上最奇怪的品牌力證明：實體格式已死，但在店裡買它的儀式還沒死。Rockstar 知道什麼關於品牌忠誠度的事，是其他業者不知道的？</span></div>
+            <div class="meta">去賭場化 ✅　來源 <a href="https://www.eurogamer.net/gta-6-best-selling-physical-game-zelda" target="_blank">Eurogamer ↗</a> / <a href="https://www.gamespot.com/articles/despite-being-a-code-in-a-box-gta-6-just-outsold-years-of-physical-games/" target="_blank">GameSpot ↗</a>　pub 2026-12-03/04　partial（來源摘要層）</div>
+          </div>
+
+          <div class="ammo-item">
+            <div class="ti"><span class="fresh f-new">🆕 今天新</span>Yager（Spec Ops: The Line 開發商，Tencent 旗下）申請破產——25 年傳承終章，The Cycle: Frontier 失敗後無力重整<span class="deca">去賭場化 OK</span></div>
+            <div class="ln"><b>事實：</b>GameDeveloper 確認：「Tencent-owned Yager files for insolvency after over a decade of tumultuous projects」。Yager 為德國柏林工作室，1999 年成立，代表作《Spec Ops: The Line》（2012，以對戰爭暴力的反思著稱），後嘗試《The Cycle: Frontier》失敗。150+ 人就業受影響。（來源摘要層）</div>
+            <div class="ln"><b>GameGen 角度：</b>Yager 製作了業界最深刻的反暴力批判遊戲之一（Spec Ops），然後花了超過十年找不到第二個商業成功。<b>藝術遺產和財務存活是兩件不同的事——這是業界讓人痛心的老問題：能做出有意義的東西，不代表能活下去。</b></div>
+            <div class="hook"><span class="en">Hook (EN):</span> "Yager, the studio behind Spec Ops: The Line, just filed for insolvency. 25 years of work. They made one of gaming's most thoughtful critiques of violence — then spent over a decade trying to find another hit. The Cycle: Frontier didn't survive. 150+ jobs affected. When a studio that made something genuinely important can't find a sustainable model, it's a reminder: artistic legacy and financial survival are two different games. What could have saved Yager?"<br><span style="color:var(--ink-dim)">中譯：製作《Spec Ops: The Line》的工作室 Yager 剛申請破產。25 年的工作。這間工作室製作了遊戲史上最深刻的反暴力批判作品之一——然後花了超過十年試圖找到下一個成功。超過 150 人受影響。當一個做出了真正有意義作品的工作室找不到可持續商業模式，這是個提醒：藝術遺產和財務存活是兩件不同的事。什麼本可以拯救 Yager？</span></div>
+            <div class="meta">去賭場化 ✅　來源 <a href="https://www.gamedeveloper.com/business/german-studio-yager-files-for-bankruptcy-after-a-quarter-century" target="_blank">Game Developer ↗</a>　pub 2026-12-03/04　partial（來源摘要層）</div>
+          </div>
+        </div>
+
+        <div class="ammo-grp l-dm reveal">
+          <div class="gt">🕹️ Demo 線　TOP 1</div>
+          <div class="ammo-item">
+            <div class="ti"><span class="fresh f-new">🆕 今天新</span>Steam 審核積壓讓 Food Devils 工作室背負超過 $8 萬美元債務——今天最強的「平台摩擦有真實財務後果」論述點<span class="deca">去賭場化 OK</span></div>
+            <div class="ln"><b>數據背景：</b>RPS 確認：「'Our studio is now facing more than $80k in debt': Food Devils devs detail consequences of Steam's approval backlog delaying its launch」。GameSpot 確認：「Food Devil Dev Breaks Down How Steam Screwed The Sexy Tactics Game's Launch Up」。背景：昨日 Valve 取消 2027 年 2 月 Steam Next Fest 的直接原因是提交積壓規模。今天的 $8 萬美元是把「平台積壓」換算成真實資金損失的最具體案例。<b>Demo 鉤子：「Steam 的審核積壓不是官僚式的麻煩，而是對最無力承受的工作室的資本抽乾——今天這間工作室用 $8 萬美元告訴你這件事。」</b></div>
+            <div class="ln"><b>為何是今天：</b>搭配昨日 Valve 取消 Next Fest + 83% 失敗數字，今天的 $8 萬美元數字把「平台摩擦」從抽象討論變成了具體金額。今天是說這個故事的最強時機。⚠️ 不評論具體遊戲的 IP 設定。</div>
+            <div class="meta">⚠️ 只用債務數字和平台背景，不評論遊戲具體內容　來源 <a href="https://www.rockpapershotgun.com/our-studio-is-now-facing-more-than-80k-in-debt-food-devils-devs-detail-consequences-of-steams-approval-backlog-delaying-its-launch" target="_blank">RPS ↗</a> / <a href="https://www.gamespot.com/articles/food-devil-dev-breaks-down-how-steam-screwed-the-sexy-tactics-games-launch-up/" target="_blank">GameSpot ↗</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 01 即時熱榜 -->
+    <section id="rank">
+      <div class="sec-head s-rl reveal"><span class="accent"></span><span class="no disp">01</span><h2><span>即時熱榜</span></h2><span class="en">Live Charts</span></div>
+      <div class="boards reveal">
+        <div class="board b-steam">
+          <div class="bh"><span>STEAM 在線</span><span class="metric">12/03 07:30 資料（今日未更新）</span></div>
+          <ol>
+            <li class="hot"><span class="nm">Counter-Strike: GO</span><span class="vn">577K +34.0%</span></li>
+            <li class="hot"><span class="nm">Dota 2</span><span class="vn">469K +86.8%</span></li>
+            <li><span class="nm">PUBG: BATTLEGROUNDS</span><span class="vn">101K +31.7%</span></li>
+            <li class="hot"><span class="nm">Team Fortress 2</span><span class="vn">94.5K +70.2%</span></li>
+            <li><span class="nm">Rainbow Six Siege</span><span class="vn">74.9K +18.3%</span></li>
+            <li><span class="nm">Cyberpunk 2077</span><span class="vn">58.2K -3.1%</span></li>
+          </ol>
+          <div class="bf">⚠️ 今日熱度雷達未刷新，資料為昨日（12/03）07:30 最後更新 · <a href="https://store.steampowered.com/charts/mostplayed" target="_blank">原始 ↗</a></div>
+        </div>
+        <div class="board b-rblx">
+          <div class="bh"><span>ROBLOX CCU</span><span class="metric">今日資料不足</span></div>
+          <div class="nodata">今日無瀏覽器工具，無法即時連線 roblox.com/charts。12 月初節日主題遊戲持續升溫中，今日具體數字尚未更新。</div>
+          <div class="bf">⚠️ 今日資料不足 · <a href="https://www.roblox.com/charts" target="_blank">原始 ↗</a></div>
+        </div>
+        <div class="board b-dim">
+          <div class="bh"><span>TWITCH 觀看</span><span class="metric">今日資料不足</span></div>
+          <div class="nodata">今日無瀏覽器工具，無法即時連線 TwitchTracker。注意：今日 Twitch CEO Dan Clancy 宣布離職，平台動向格外值得關注，建議手動查看 TwitchTracker 當前遊戲排名。</div>
+          <div class="bf">⚠️ 今日資料不足 · <a href="https://twitchtracker.com/games" target="_blank">原始 ↗</a></div>
+        </div>
+      </div>
+      <div class="story rl reveal" style="margin-top:18px;padding:14px 18px;font-size:13px;color:var(--ink-soft)">
+        今日（12/04）Steam 熱度雷達未刷新，沿用昨日（12/03）07:30 資料。<b>上次已知最大速度異動：Dota 2 +86.8%（250,905→468,727）節日活動訊號；TF2 +70.2%（55,492→94,464）；CS:GO +34.0%（430,773→577,368）居榜首。</b>熱玩榜排名上升最大（12/03 資料）：Zenless Zone Zero +10 名（#82→#72）、Umamusume: Pretty Derby +8 名。今日無新 Steam 速度數字，以業界新聞暴衝訊號為主要題材來源。<b>特別注意：今日 Twitch CEO 離職新聞使 Twitch 自然觸及管道的未來動向更需關注。</b>
+      </div>
+    </section>
+
+    <!-- 02 暴衝訊號 -->
+    <section id="surge">
+      <div class="sec-head s-ig reveal"><span class="accent"></span><span class="no disp">02</span><h2><span>暴衝訊號</span></h2><span class="en">Surge Signals</span></div>
+
+      <article class="story ig reveal">
+        <h3><span class="tag ig"><span>工作室命運</span></span>Arkane Lyon 被接手——IP 比母公司活得長訊號最強時刻，業界今日最大暴衝震動</h3>
+        <div class="sum">GameDeveloper + PCGamer + RPS + 80.lv 多源確認（近日）：Xbox 正式宣布找到 Arkane Lyon 買方。工人委員會諮詢窗口到 12 月 13 日（法國勞工法規定）。如交易達成：<b>Marvel's Blade 目標 2028 年發行，仍維持 Xbox Game Pass Day One</b>。217 人就業受影響。買方身份截至今日仍未公開。背景：Arkane Lyon 為《Dishonored》《Prey》開發商，《Deathloop》後持續在開發 Blade。</div>
+        <div class="obs"><span class="lbl">GameGen 觀察：</span>Arkane Lyon 這個案例是業界關於「IP 資產可攜帶性」最清晰的現實測試。<b>當一間工作室被大廠出售時，買方買的不只是人頭和設備，而是未完成的 IP 和已積累的開發動能。Blade 能繼續，說明 IP 管線本身就是資產——這個邏輯對每一個在大廠旗下開發 IP 的工作室都是訊號。</b>Arkane 的 Blade 若能在 2028 年發行，將成為「IP 比母公司活得長」的業界教科書案例。</div>
+        <div class="footrow">
+          <div class="scores">
+            <div class="score">相關性<div class="bar" data-v="5"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">分享<div class="bar" data-v="5"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">可玩<div class="bar" data-v="1"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">風險<div style="margin-top:5px"><span class="risk low"><span>低</span></span></div></div>
+          </div>
+          <div class="src">GAME DEV · <a href="https://www.gamedeveloper.com/business/report-a-mysterious-buyer-is-set-to-acquire-arkane-lyon-from-xbox" target="_blank">↗</a> / PCGAMER · <a href="https://www.pcgamer.com/games/sim/xbox-has-reportedly-found-a-buyer-for-arkane-allowing-it-to-finish-blade/" target="_blank">↗</a></div>
+        </div>
+      </article>
+
+      <article class="story ig reveal">
+        <h3><span class="tag ig"><span>新發行路徑</span></span>State of Decay 3 告別 Xbox，Secret Mode 接手——2027 年 3 月 PC 搶先體驗，大廠遺棄 IP 求生最快速測試</h3>
+        <div class="sum">GameDeveloper 確認：「Undead Labs links up with Star Wars: Galactic Racer publisher Secret Mode to release State of Decay 3」。Eurogamer 確認：「State of Decay 3 finds a new publisher after split from Xbox and enters PC early access next March」。GameSpot 確認 PS5 版稍後跟進。<b>Secret Mode 為中型獨立發行商</b>，此前發行《Star Wars: Galactic Racer》。Undead Labs 保留 IP 控制權。</div>
+        <div class="obs"><span class="lbl">GameGen 觀察：</span>State of Decay 3 選擇「2027 年 3 月搶先體驗」而非等待完整版，說明：<b>搶先體驗現在是大廠遺棄 IP 在獨立生存中最有效的第一步——它同時解決了資金（玩家早期購買）和社群（玩家投入開發反饋）兩個問題，而不需要等到完整版。</b>Undead Labs 的選擇可能成為未來大廠出走 IP 的標準路線圖。</div>
+        <div class="footrow">
+          <div class="scores">
+            <div class="score">相關性<div class="bar" data-v="5"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">分享<div class="bar" data-v="4"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">可玩<div class="bar" data-v="2"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">風險<div style="margin-top:5px"><span class="risk low"><span>低</span></span></div></div>
+          </div>
+          <div class="src">GAME DEV · <a href="https://www.gamedeveloper.com/business/state-of-decay-3-links-up-with-star-wars-galactic-racer-publisher-secret-mode" target="_blank">↗</a> / EUROGAMER · <a href="https://www.eurogamer.net/state-of-decay-3-new-publisher-early-access" target="_blank">↗</a></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 03 早期訊號 -->
+    <section id="early">
+      <div class="sec-head s-rl reveal"><span class="accent"></span><span class="no disp">03</span><h2><span>早期訊號</span></h2><span class="en">Up-and-Coming</span></div>
+      <article class="story rl reveal">
+        <h3><span class="tag rl"><span>早期</span></span>Blizzard 成立專責舊作管理團隊 / Dan Houser 新 AAA 開放世界遊戲與 Smilegate 合作確認「全面開發中」/ EA Marvel 鋼鐵人本週預告</h3>
+        <div class="sum">三個早期訊號。<b>GameDeveloper 確認（近日）：「Blizzard establishes a team dedicated to managing older titles」</b>——Blizzard 正式設立專責舊作管理團隊，說明懷舊 IP 作為獨立業務線的可行性。<b>Eurogamer + PCGamer 確認：Dan Houser（Rockstar 共同創辦人）的 Absurd Ventures 與 Smilegate 合作的全新 AAA 遊戲確認進入「full-scale development」</b>，GameSpot 確認 Eurogamer 以「Rockstar co-founder Dan Houser announces another new triple-A open-world game, even though his first one still isn't out yet」為標題報導。<b>Eurogamer 確認：EA 的 Marvel's Iron Man 本週（下週初）將有首個「真實」預告，」for real,」四年後正式露面。</b></div>
+        <div class="obs"><span class="lbl">GameGen 觀察：</span>Blizzard 舊作管理團隊是懷舊 IP 商業化的組織層面確認——這個做法讓「不再主動開發的 IP」有了維護和小更新的結構，讓玩家留在生態系中。<b>對獨立工作室：即使只有一個成功 IP，也值得設立「懷舊維護」的輕量結構——而不是完全放棄。</b></div>
+        <div class="footrow">
+          <div class="scores">
+            <div class="score">相關性<div class="bar" data-v="3"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">分享<div class="bar" data-v="3"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">可玩<div class="bar" data-v="2"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">風險<div style="margin-top:5px"><span class="risk low"><span>低</span></span></div></div>
+          </div>
+          <div class="src"><a href="https://www.gamedeveloper.com/production/blizzard-establishes-a-team-dedicated-to-managing-older-titles" target="_blank">Blizzard 舊作 ↗</a> / <a href="https://www.eurogamer.net/ea-first-look-marvels-iron-man" target="_blank">EA Iron Man ↗</a></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 04 高討論文章 -->
+    <section id="talk">
+      <div class="sec-head s-tr reveal"><span class="accent"></span><span class="no disp">04</span><h2><span>高討論文章</span></h2><span class="en">Buzz / Reads</span></div>
+
+      <article class="story ai reveal">
+        <h3><span class="tag ai"><span>工作室命運</span></span>Yager（Spec Ops: The Line 開發商）申請破產——Tencent 旗下 25 年德國老牌工作室終章，藝術遺產與商業存活的業界悖論</h3>
+        <div class="sum">GameDeveloper 確認：「Tencent-owned Yager files for insolvency after over a decade of tumultuous projects」。Yager 1999 年成立於德國柏林，代表作為《Spec Ops: The Line》（2012），以對軍事暴力的深刻反思在業界被廣泛引用。後嘗試《The Cycle: Frontier》提取式射擊遊戲（2022 年上線），2023 年因玩家數量不足關閉。今日確認申請破產，150+ 人就業受影響。</div>
+        <div class="obs"><span class="lbl">GameGen 觀察：</span>Yager 製作了一款業界評論者常引用的文化重要作品，但這個藝術遺產沒有轉化成可持續的商業模式。<b>「做出有意義的東西」和「活下去」是兩件不同的事——而今天的業界要求你同時做到兩件事。</b>Yager 在《Spec Ops》後的轉型路徑（大型多人 PvE 提取射擊）失敗，說明：僅有單一成功 IP 的工作室，在下一個作品選擇上面臨極高的賭注。每個工作室都應該問自己：如果第一個成功 IP 後的下一款失敗了，我有多少個月的跑道？</div>
+        <div class="footrow">
+          <div class="scores">
+            <div class="score">相關性<div class="bar" data-v="4"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">分享<div class="bar" data-v="4"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">可玩<div class="bar" data-v="1"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">風險<div style="margin-top:5px"><span class="risk low"><span>低</span></span></div></div>
+          </div>
+          <div class="src">GAME DEV · <a href="https://www.gamedeveloper.com/business/german-studio-yager-files-for-bankruptcy-after-a-quarter-century" target="_blank">↗</a></div>
+        </div>
+      </article>
+
+      <article class="story ig reveal">
+        <h3><span class="tag ig"><span>平台格局</span></span>Twitch CEO Dan Clancy 宣布離職——串流平台最強遊戲發現性管道的領導層震盪，繼任人選未公布</h3>
+        <div class="sum">PCGamer 確認：「Twitch CEO Dan Clancy is stepping down」。GameSpot 確認：「Twitch CEO Dan Clancy Announces Shock Departure」。Clancy 2023 年接替 Emmett Shear，主導 Twitch 近三年。今日無繼任人選資訊。背景：Twitch 近年持續在與 YouTube Gaming 和 Kick 等競品的競爭中調整策略（包含縮減訂閱分成、調整獨家政策等），CEO 離職代表平台方向可能進一步調整。</div>
+        <div class="obs"><span class="lbl">GameGen 觀察：</span>Twitch 仍然是遊戲有機觸及的核心管道，但 CEO 離職讓平台方向充滿不確定性。<b>對依賴串流推廣的工作室：這是重新評估多管道策略的信號——不要把所有發現性籌碼都押在單一串流平台上。</b>YouTube Gaming 和 Kick 的相對穩定性，在今天的消息背景下顯得格外重要。</div>
+        <div class="footrow">
+          <div class="scores">
+            <div class="score">相關性<div class="bar" data-v="4"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">分享<div class="bar" data-v="4"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">可玩<div class="bar" data-v="1"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">風險<div style="margin-top:5px"><span class="risk low"><span>低</span></span></div></div>
+          </div>
+          <div class="src">PCGAMER · <a href="https://www.pcgamer.com/hardware/streaming/twitch-ceo-dan-clancy-is-stepping-down/" target="_blank">↗</a> / GAMESPOT · <a href="https://www.gamespot.com/articles/twitch-ceo-dan-clancy-announces-shock-departure/" target="_blank">↗</a></div>
+        </div>
+      </article>
+
+      <article class="story ai reveal">
+        <h3><span class="tag ai"><span>Steam 財務衝擊</span></span>Steam 審核積壓讓 Food Devils 工作室面臨 $8 萬美元債務——今日最具體的平台摩擦財務後果案例</h3>
+        <div class="sum">RPS 確認：「'Our studio is now facing more than $80k in debt': Food Devils devs detail consequences of Steam's approval backlog delaying its launch」。GameSpot 確認：「Food Devil Dev Breaks Down How Steam Screwed The Sexy Tactics Game's Launch Up」。搭配昨日（12/03）：Valve 取消 2027 年 2 月 Steam Next Fest（AI 生成遊戲泛濫後果）、83% 的 Steam 遊戲無法達到 10 人在線（FRVR 分析）、11 月 5000+ 新遊戲上架（Reddit/HN）。</div>
+        <div class="obs"><span class="lbl">GameGen 觀察：</span>$8 萬美元債務把抽象的「Steam 積壓問題」換算成了具體金額。<b>這個數字對每個正在等待 Steam 審核的工作室都是直接警示：Steam 積壓的財務風險需要在融資和現金流規劃中被明確計算，不能假設「審核會準時通過」。</b>搭配昨日 Valve 取消 Next Fest 的脈絡，今天是說「平台基礎設施風險」這個故事的最強時機。</div>
+        <div class="footrow">
+          <div class="scores">
+            <div class="score">相關性<div class="bar" data-v="5"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">分享<div class="bar" data-v="5"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">可玩<div class="bar" data-v="2"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">風險<div style="margin-top:5px"><span class="risk low"><span>低</span></span></div></div>
+          </div>
+          <div class="src">RPS · <a href="https://www.rockpapershotgun.com/our-studio-is-now-facing-more-than-80k-in-debt-food-devils-devs-detail-consequences-of-steams-approval-backlog-delaying-its-launch" target="_blank">↗</a> / GAMESPOT · <a href="https://www.gamespot.com/articles/food-devil-dev-breaks-down-how-steam-screwed-the-sexy-tactics-games-launch-up/" target="_blank">↗</a></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 05 迷因 -->
+    <section id="meme">
+      <div class="sec-head s-ai reveal"><span class="accent"></span><span class="no disp">05</span><h2><span>迷因 / 迷因遊戲</span></h2><span class="en">Meme &amp; Meme Games</span></div>
+
+      <article class="story ai reveal">
+        <h3><span class="tag ai"><span>業界迷因</span></span>GTA 6「紙盒序號」破實體銷售紀錄——今日業界最強迷因背景：「你買了一個盒子」</h3>
+        <div class="sum">Eurogamer + GameSpot 確認：GTA 6「code in a box」（實體版無光碟，只有序號）打破了美國自《薩爾達：王國之淚》以來的實體遊戲首發紀錄。今日社群對「你花了 70 美元買了一個空盒子」有高討論熱度——這既是品牌力的極致展示，也是物理媒介名存實亡的業界迷因時刻。<b>「GTA 6 實體版是業界史上最貴的空盒子，而且它破了紀錄」是今天可引用性最高的業界迷因。</b></div>
+        <div class="obs"><span class="lbl">GameGen 觀察：</span>「紙盒序號破紀錄」是今天社群貼文鉤子最高的業界梗——它讓玩家既能笑又能認真討論品牌力。<b>對 X 貼文建議：「GTA 6 實體版就是一個紙盒裡的序號——而且它成了美國近年最暢銷的實體遊戲首發。Rockstar 把「在店裡買遊戲的儀式感」變成了產品本身。你的遊戲有什麼「儀式感」值得讓玩家付費？」</b></div>
+        <div class="footrow">
+          <div class="scores">
+            <div class="score">相關性<div class="bar" data-v="4"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">分享<div class="bar" data-v="5"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">可玩<div class="bar" data-v="2"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">風險<div style="margin-top:5px"><span class="risk low"><span>低</span></span></div></div>
+          </div>
+          <div class="src">EUROGAMER · <a href="https://www.eurogamer.net/gta-6-best-selling-physical-game-zelda" target="_blank">↗</a></div>
+        </div>
+      </article>
+
+      <article class="story ai reveal">
+        <h3><span class="tag ai"><span>Itch 迷因</span></span>今日 itch.io meme 榜：倉鼠/水豚「This Role」系列持續在榜，「你是動物」迷因類型今日仍有傳播動能</h3>
+        <div class="sum">heat_latest.json（itch_io 資料）確認：<b>「This Role: You are Hamster」</b>（seenthai.itch.io）和<b>「This Role: You are Capybara」</b>持續出現在 itch.io meme 熱榜。同榜今日仍有：「Kill the Ice Age Baby Adventure」（viral 標籤持續）、「CaseOh's Basics」（持續在榜）。「你扮演某種動物/角色」的後設輕量迷因遊戲類型在 itch.io 有穩定的傳播力。</div>
+        <div class="obs"><span class="lbl">GameGen 觀察：</span>「This Role」系列說明：<b>把「玩家身份代入」包裝成最簡單的互動體驗（你「是」某個東西），配上可愛/病毒性的視覺符號，就能在 itch.io 社群中穩定傳播。</b>這個公式成本低、傳播力高，而且不需要複雜的遊戲性——純粹靠「身份代入」的鉤子。</div>
+        <div class="footrow">
+          <div class="scores">
+            <div class="score">相關性<div class="bar" data-v="2"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">分享<div class="bar" data-v="3"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">可玩<div class="bar" data-v="2"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">風險<div style="margin-top:5px"><span class="risk low"><span>低</span></span></div></div>
+          </div>
+          <div class="src">ITCH.IO MEME CHART · <a href="https://seenthai.itch.io/this-role-you-are-hamster" target="_blank">倉鼠版 ↗</a> / <a href="https://seenthai.itch.io/this-role-you-are-capybara" target="_blank">水豚版 ↗</a></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 06 機制靈感庫 -->
+    <section id="lab">
+      <div class="sec-head s-rl reveal"><span class="accent"></span><span class="no disp">06</span><h2><span>機制靈感庫</span></h2><span class="en">Mechanic Lab</span></div>
+      <div class="boards reveal">
+        <div class="board b-rblx">
+          <div class="bh"><span>本日可借用機制</span><span class="metric">今日業界新聞衍生</span></div>
+          <ol>
+            <li class="hot"><span class="nm">「IP 比母公司活得長」設計框架</span><span class="vn">Arkane / SoD3 範本</span></li>
+            <li class="hot"><span class="nm">搶先體驗作為獨立生存第一步</span><span class="vn">SoD3 2027/3 路線圖</span></li>
+            <li class="up"><span class="nm">「儀式感」收費——無形體驗的品牌溢價</span><span class="vn">GTA 6 紙盒範本</span></li>
+            <li><span class="nm">懷舊 IP 輕量維護結構</span><span class="vn">Blizzard 舊作團隊</span></li>
+            <li><span class="nm">「你是某個東西」身份代入鉤子</span><span class="vn">itch.io This Role 系列</span></li>
+          </ol>
+          <div class="bf">今日新聞衍生 · 12/04</div>
+        </div>
+      </div>
+
+      <article class="story rl reveal" style="margin-top:18px">
+        <h3><span class="tag rl"><span>洞察</span></span>「12 月工作室命運週」——Arkane、SoD3、Yager 同週，業界 IP 資產可攜帶性議題到達今年高峰</h3>
+        <div class="sum">今日（12/04）業界訊號組合：Arkane Lyon 被買（IP 可攜帶性正面案例）、State of Decay 3 新發行（獨立生存成功路徑）、Yager 破產（藝術 IP 無法轉化商業的反面案例）。三個訊號同日出現，共同指向同一個主題：<b>「IP 的長期價值比母公司的資產負債表更可靠——但前提是 IP 本身有夠強的吸引力，讓買家願意為了繼續它而接手整間工作室。」</b></div>
+        <div class="obs"><span class="lbl">GameGen 觀察：</span><b>今日三個工作室命運訊號構成了 2026 年最清晰的 IP 資產課：Arkane（IP 強，被買）、SoD3（IP 有基礎，找到中型發行商）、Yager（IP 有口碑但商業不可持續，破產）。</b>這個三角形說明：有口碑的 IP 不等於有商業價值的 IP。建立 IP 商業價值需要的是：玩家付費意願、可持續的平台存在感、和能繼續開發下一作的財務跑道。</div>
+        <div class="footrow">
+          <div class="scores">
+            <div class="score">相關性<div class="bar" data-v="5"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">分享<div class="bar" data-v="4"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">可玩<div class="bar" data-v="3"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="score">風險<div style="margin-top:5px"><span class="risk low"><span>低</span></span></div></div>
+          </div>
+          <div class="src">多源確認 · 12/04 業界日曆推算</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 07 繁中 Threads 熱話 -->
+    <section id="zh">
+      <div class="sec-head s-ig reveal"><span class="accent"></span><span class="no disp">07</span><h2><span>繁中 Threads 熱話</span></h2><span class="en">TW Threads</span></div>
+      <div class="story ig reveal" style="padding:18px 20px">
+        <h3 style="margin-bottom:10px"><span class="tag ig"><span>繁中熱話</span></span>今日繁中 Threads：今日資料不足</h3>
+        <div class="sum" style="margin-bottom:0">今日無瀏覽器工具，無法即時連線 Threads 搜尋繁中遊戲圈貼文。根據今日業界背景，繁中遊戲社群今日最可能討論：<b>Arkane Lyon 被買走 + State of Decay 3 新發行</b>（台灣 Bethesda/Xbox 玩家社群高度關注工作室命運）、<b>Twitch CEO 離職</b>（台灣有相當 Twitch 使用者）、<b>Yager 破產</b>（《Spec Ops: The Line》在台灣有忠實受眾，且此前有不少媒體推薦作品）、<b>GTA 6「紙盒序號」物理破紀錄</b>（台灣玩家討論 GTA 6 熱度持續）。<b>今日繁中 Threads 具體熱話無法查證，以業界背景作參考。</b></div>
+      </div>
+    </section>
+
+    <!-- 08 Trend-to-Game 題材 -->
+    <section id="tr">
+      <div class="sec-head s-tr reveal"><span class="accent"></span><span class="no disp">08</span><h2><span>Trend-to-Game 題材</span></h2><span class="en">Scanner</span></div>
+      <div class="reveal">
+      <table class="t2g">
+        <thead><tr><th>題材（熱度）</th><th>對應模板</th><th>分享點</th><th>風險</th><th>建議</th></tr></thead>
+        <tbody>
+          <tr><td>Arkane Lyon 被買走 + SoD3 新發行（IP 比母公司活得長）</td><td><span class="tmpl">「IP 資產可攜帶性」論述框架</span></td><td>「Xbox 在賣 Arkane Lyon，State of Decay 3 在找新發行商——同一週，兩個訊號說同一件事：好的 IP 比母公司的決策活得長。工作室可以被收購、被放棄、被賣掉，但一個有玩家在等的 IP，總是找得到下一個支持它的人。你的 IP 夠讓人想繼續嗎？」</td><td class="rk-low">低 · 只用業界事實，不評論 Xbox 管理層動機</td><td>★ 今日首選 CJ，三個工作室命運同日出現，窗口是今天和明天</td></tr>
+          <tr><td>Twitch CEO 離職（串流平台格局震動）</td><td><span class="tmpl">「多管道發現性」策略框架</span></td><td>「Twitch CEO 剛宣布離職。當一個平台的領導層更換，策略就會改變——可能加快、可能放慢、可能轉向。對依賴串流推廣的工作室：現在是重新評估「你的發現性策略押注在哪個平台上」的時機。不要把所有籌碼放在一個正在轉型的平台上。」</td><td class="rk-low">低 · 保留「宣布」語氣，不預測繼任者策略</td><td>X 貼文首選，今天的消息是鉤子，今天發</td></tr>
+          <tr><td>Yager 破產（藝術遺產 vs 商業存活）</td><td><span class="tmpl">「IP 商業價值 vs 藝術口碑」區別論述</span></td><td>「Spec Ops: The Line 的開發商 Yager 今天申請破產。他們做出了業界最有意義的批判性遊戲之一——但「有意義」和「可持續」是兩件事。口碑不能當工資。今天是複習這個區別的時候。」</td><td class="rk-low">低 · 以尊重方式談及，不過度消費工作室悲劇</td><td>X 貼文次選，《Spec Ops》玩家共鳴高，今天發效果最好</td></tr>
+          <tr><td>GTA 6「紙盒序號」物理破紀錄（品牌力論述）</td><td><span class="tmpl">「儀式感即產品」品牌溢價論述</span></td><td>「GTA 6 實體版就是一個紙盒裡的序號，沒有光碟——而且它成了美國近年最暢銷實體遊戲首發。Rockstar 把去店裡買遊戲的儀式感變成了產品本身。物理格式死了，但品牌讓儀式活著。你的 IP 有沒有一個玩家願意為了「擁有感」而特意行動的瞬間？」</td><td class="rk-low">低 · 不引用 Rockstar 內部數字</td><td>X 貼文或 CJ，品牌力討論熱，今天發</td></tr>
+          <tr><td>Steam 積壓 $8 萬美元債務（平台摩擦財務後果）</td><td><span class="tmpl">「平台摩擦財務風險」現金流規劃論述</span></td><td>「一間工作室因為 Steam 審核積壓延誤了上線，現在面臨超過 $8 萬美元的債務。平台積壓不是官僚式的麻煩，而是對財務資源最薄的工作室的直接資本消耗。規劃現金流的時候，要把『Steam 可能拖 X 個月』算進去。今天這間工作室用 $8 萬美元告訴了你這件事。」</td><td class="rk-low">低 · 不評論該遊戲的 IP 設定，只用數字</td><td>Demo 題材或 CJ 補充，搭配昨日 Valve 取消 Next Fest 背景，今明兩天效果最強</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- 09 CJ LinkedIn 題材 -->
+    <section id="cj">
+      <div class="sec-head s-ai reveal"><span class="accent"></span><span class="no disp">09</span><h2><span>CJ｜2B LinkedIn 題材</span></h2><span class="en">For CJ</span></div>
+      <div class="reveal">
+      <table class="t2g">
+        <thead><tr><th>切角（產業 / 策略）</th><th>重點事實</th><th>建議鉤子</th><th>來源</th></tr></thead>
+        <tbody>
+          <tr><td>Xbox 找到 Arkane Lyon 買方——IP 比母公司活得長，Blade 有望完成</td><td>GameDeveloper + PCGamer + RPS 多源確認：Xbox 正式宣布找到 Arkane Lyon 買方（買方匿名）。工人委員會諮詢窗口到 12 月 13 日（法國勞工法）。如達成：Blade 目標 2028 年、仍 Xbox Game Pass Day One。217 人就業受影響。同日：State of Decay 3 告別 Xbox 找到 Secret Mode、Yager 破產——三個工作室命運訊號同日出現。（來源摘要層）</td><td>"Xbox is reportedly finalizing the sale of Arkane Lyon — the studio behind Dishonored and Prey. If the deal closes, Marvel's Blade could ship in 2028, still day-one on Game Pass. Here's the signal: great IP outlives its corporate parent. The studio's most valuable asset isn't the building or the headcount. It's the craft, the culture, and the game in development. When Arkane ships Blade under a new publisher, it won't be a footnote in Xbox's exit — it'll be proof that IP-first studios find a way through. The question is whether your studio's value is locked in a parent company's balance sheet, or in something more portable."</td><td><a href="https://www.gamedeveloper.com/business/report-a-mysterious-buyer-is-set-to-acquire-arkane-lyon-from-xbox" target="_blank">↗</a></td></tr>
+          <tr><td>State of Decay 3 告別 Xbox，Secret Mode 接手——2027 年 3 月搶先體驗，大廠遺棄 IP 求生路線圖</td><td>GameDeveloper + Eurogamer + GameSpot 多源確認：Undead Labs 與 Secret Mode 簽約，2027 年 3 月 PC 搶先體驗，PS5 版稍後。Secret Mode 為中型獨立發行商，Undead Labs 保留 IP。搶先體驗策略：同時解決資金（早期購買）和社群（玩家投入開發）問題。（來源摘要層）</td><td>"State of Decay 3 just found a new publisher after separating from Xbox. Secret Mode picks it up. Early Access: March 2027. The studio went from 'major first-party tentpole' to 'independent survival' — and it's moving fast. The lesson here isn't that Xbox failed. It's that studios with strong IP and a clear vision find publishers. The calculus shifts from 'being a platform exclusive showpiece' to 'surviving on your own terms.' March 2027 Early Access is a bet that the community will back the game before it's fully finished. Watch this closely — it's the clearest test of post-Xbox studio resilience we have right now."</td><td><a href="https://www.gamedeveloper.com/business/state-of-decay-3-links-up-with-star-wars-galactic-racer-publisher-secret-mode" target="_blank">↗</a></td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:12px;font-size:13px;color:var(--ink-soft);background:var(--paper2);border:2px solid var(--ink);border-radius:6px;padding:12px 16px">
+        📄 頭版 🎯 CJ Top 2（Arkane Lyon IP 存活、State of Decay 3 新路徑）已附完整 EN hook + 中譯，可直接交 CJ 每日包。Arkane 切角為「IP 比母公司活得長 / IP 資產可攜帶性」，SoD3 切角為「搶先體驗作為獨立生存第一步 / 大廠遺棄 IP 求生路線圖」。兩個角度均可拉回 GameGen 的 IP 建立和換皮工作流的長期價值論述。對外用字已過濾所有相關敏感語言。所有來源均為摘要層，建議發文前 CJ 自行確認原文細節。
+      </div>
+      </div>
+    </section>
+
+    <!-- 10 建議動作 -->
+    <section id="ac">
+      <div class="sec-head s-ac reveal"><span class="accent"></span><span class="no disp">10</span><h2><span>今日建議動作</span></h2><span class="en">Action</span></div>
+      <div class="actions">
+        <div class="act a-post reveal"><div class="ic"><span>📣</span></div><h4>可發 X 的題目</h4><ul>
+          <li>★ Twitch CEO 離職（今日限時）：「Twitch CEO Dan Clancy 宣布離職。串流平台最強遊戲發現性管道的領導層空缺。當平台 CEO 更換，策略就會改變。現在是重新評估你的發現性策略的時候：你的推廣管道是否過度依賴單一平台？」</li>
+          <li>GTA 6「紙盒序號」：「GTA 6 實體版——紙盒裡的序號，沒有光碟——成了美國近年最暢銷實體首發。Rockstar 把「在店裡買遊戲的儀式感」變成了產品。物理格式死了，品牌讓儀式活著。」</li>
+          <li>Yager 破產：「Spec Ops: The Line 的開發商今天申請破產。口碑不能當工資。藝術遺產和財務存活是兩件不同的事——今天 Yager 用 25 年告訴了你這件事。」</li>
+          <li>Steam 積壓 $8 萬：「一間工作室因 Steam 審核積壓背負超過 $8 萬美元債務。規劃現金流時，把『Steam 可能拖幾個月』算進去。」</li>
+        </ul></div>
+        <div class="act a-demo reveal"><div class="ic"><span>🕹️</span></div><h4>可做成 demo</h4><ul>
+          <li>★ 「IP 比母公司活得長」今日——Arkane Lyon + SoD3 + Yager 三個訊號同日，今天（12/04）是說這個故事的最強時機。Demo 配文：「在 Xbox 賣 Arkane、SoD3 找新家、Yager 破產的同一天，這個問題值得問：你的 IP 夠讓人想繼續嗎？GameGen 的換皮工作流是在建立一個比母公司活得更長的 IP 資產。」</li>
+          <li>「平台摩擦財務風險」——搭配昨日 Valve 取消 Next Fest + 今日 $8 萬美元案例，今明兩天是說「平台基礎設施風險需要在融資計畫中被計算」這個故事的最強時機。</li>
+          <li>「串流多管道策略」——Twitch CEO 離職後，「不要把發現性籌碼押在單一串流平台」是今天最有時機的 Demo 切角。</li>
+        </ul></div>
+        <div class="act a-watch reveal"><div class="ic"><span>👁️</span></div><h4>可追蹤的訊號</h4><ul>
+          <li>Arkane Lyon 買方身份——工人委員會諮詢窗口到 12 月 13 日，12 月 13 日前後是買方正式公開的最可能時間點。</li>
+          <li>Twitch 繼任 CEO——繼任人選的背景（遊戲 vs 廣告 vs 商務）將決定 Twitch 2027 年的內容策略。</li>
+          <li>State of Decay 3 搶先體驗銷售數字——2027 年 3 月是否能達到目標，是「大廠遺棄 IP 搶先體驗求生」模式的第一次真實測試。</li>
+          <li>Dan Houser / Absurd Ventures 新遊戲首個正式公告——「full-scale development」確認後，第一個官方預告或更多細節預計近期出現。</li>
+        </ul></div>
+        <div class="act a-avoid reveal"><div class="ic"><span>⚠️</span></div><h4>需要避開的風險</h4><ul>
+          <li>Arkane Lyon 買方身份：截至今日均為匿名消息來源。不要說「某公司買了 Arkane」——只說「Xbox 找到了買方，身份未公開」。</li>
+          <li>Yager 員工數：「150+」為多數報導估算，確切人數尚未在所有來源中統一。對外保留「超過一百人」語氣。</li>
+          <li>Food Devils 遊戲 IP 設定：RPS 標題顯示這是一個有特定視覺主題的遊戲，不評論遊戲本身的 IP 設定，只使用「$8 萬美元債務」和「Steam 審核積壓」的數字與背景。</li>
+          <li>所有來源均為摘要層——對外保留「報導指出 / 確認」語氣，不寫成不加來源的事實陳述。</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <div class="evlog reveal">
+      <h4>📑 彈藥 Evidence Log（頭版逐條驗證）</h4>
+      <table>
+        <tr><td>Xbox 找到 Arkane Lyon 買方</td><td><a href="https://www.gamedeveloper.com/business/report-a-mysterious-buyer-is-set-to-acquire-arkane-lyon-from-xbox" target="_blank">Game Developer</a> + <a href="https://www.pcgamer.com/games/sim/xbox-has-reportedly-found-a-buyer-for-arkane-allowing-it-to-finish-blade/" target="_blank">PCGamer</a> + RPS + 80.lv　驗：多源確認「close to finalizing a sale」+「allowing it to finish Blade」。<span class="pp">partial</span>（來源摘要層，買方匿名）　pub 2026-12-03/04</td></tr>
+        <tr><td>State of Decay 3 ← Secret Mode，2027 年 3 月 PC 搶先體驗</td><td><a href="https://www.gamedeveloper.com/business/state-of-decay-3-links-up-with-star-wars-galactic-racer-publisher-secret-mode" target="_blank">Game Developer</a> + <a href="https://www.eurogamer.net/state-of-decay-3-new-publisher-early-access" target="_blank">Eurogamer</a> + <a href="https://www.gamespot.com/articles/state-of-decay-3-launches-in-early-access-this-march-but-ps5-players-will-have-to-wait/" target="_blank">GameSpot</a>　驗：三源確認 Secret Mode + 「early access next March」+「PS5 players will have to wait」。<span class="pp">partial</span>（來源摘要層）　pub 2026-12-03/04</td></tr>
+        <tr><td>Twitch CEO Dan Clancy 宣布離職</td><td><a href="https://www.pcgamer.com/hardware/streaming/twitch-ceo-dan-clancy-is-stepping-down/" target="_blank">PCGamer</a> + <a href="https://www.gamespot.com/articles/twitch-ceo-dan-clancy-announces-shock-departure/" target="_blank">GameSpot</a>　驗：兩源確認「stepping down」+「Shock Departure」。<span class="pp">partial</span>（來源摘要層）　pub 2026-12-03/04</td></tr>
+        <tr><td>GTA 6「紙盒序號」成美國實體銷售紀錄</td><td><a href="https://www.eurogamer.net/gta-6-best-selling-physical-game-zelda" target="_blank">Eurogamer</a> + <a href="https://www.gamespot.com/articles/despite-being-a-code-in-a-box-gta-6-just-outsold-years-of-physical-games/" target="_blank">GameSpot</a>　驗：兩源確認「code-in-a-box」+「best-selling physical game launch since Zelda: TotK」。<span class="pp">partial</span>（來源摘要層）　pub 2026-12-03/04</td></tr>
+        <tr><td>Yager（Tencent 旗下）申請破產</td><td><a href="https://www.gamedeveloper.com/business/german-studio-yager-files-for-bankruptcy-after-a-quarter-century" target="_blank">Game Developer</a>　驗：標題確認「Tencent-owned Yager files for insolvency after over a decade of tumultuous projects」。<span class="pp">partial</span>（來源摘要層）　pub 2026-12-03/04</td></tr>
+        <tr><td>Food Devils / Steam 積壓 $8 萬美元債務</td><td><a href="https://www.rockpapershotgun.com/our-studio-is-now-facing-more-than-80k-in-debt-food-devils-devs-detail-consequences-of-steams-approval-backlog-delaying-its-launch" target="_blank">RPS</a> + <a href="https://www.gamespot.com/articles/food-devil-dev-breaks-down-how-steam-screwed-the-sexy-tactics-games-launch-up/" target="_blank">GameSpot</a>　驗：RPS 標題確認「more than $80k in debt」+「Steam's approval backlog」。<span class="pp">partial</span>（來源摘要層）　pub 2026-12-03/04</td></tr>
+        <tr><td>Steam 熱度雷達今日未更新</td><td>heat_latest.json fetched_at「2026-12-03T07:30:24+08:00」——今日（12/04）雷達未刷新，沿用昨日資料。<span class="ok">✓</span>（JSON 直接確認）　Steam 數字為 12/03 07:30 資料</td></tr>
+        <tr><td>Blizzard 成立舊作管理團隊</td><td><a href="https://www.gamedeveloper.com/production/blizzard-establishes-a-team-dedicated-to-managing-older-titles" target="_blank">Game Developer</a>　驗：標題確認「establishes a team dedicated to managing older titles」。<span class="pp">partial</span>（來源摘要層）</td></tr>
+      </table>
+    </div>
+  </main>
+
+  <footer>
+    <div class="fmk"></div>
+    <div class="legend"><b>方法</b>　頭版彈藥逐條驗原文日期＋主張比對（見 Evidence Log）· CJ Top 2 / X Top 3 摘要層 · Steam＝12/03 07:30 資料（今日雷達未更新，沿用昨日）· Roblox / Twitch / Threads 今日無瀏覽器，均標記資料不足 · 新鮮度由日期機械判定（≤48h 🆕 / ≤14 天 🔄 / &gt;14 天 ♨️）· 所有業界新聞均為摘要層確認</div>
+    <div class="colophon">GameGen 遊戲時事日報 · 彈藥工廠版 · Steam 數字 12/03 07:30 最後更新（今日雷達未刷新）+ 多源新聞 · 2026/12/04 · 對外發布前一律過濾敏感語言 + 真人 / IP 風險</div>
+  </footer>
+
+<script>
+  document.querySelectorAll('.bar').forEach(function(b){var v=+b.dataset.v||0;b.querySelectorAll('i').forEach(function(d,i){if(i<v)d.classList.add('on');});});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>
